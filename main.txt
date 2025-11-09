@@ -1,0 +1,13 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App.jsx';
+import './assets/styles/index.css'; // Archivo base de Tailwind
+import { AuthProvider } from './contexts/AuthContext.jsx'; // Contexto de autenticación
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <AuthProvider> {/* Envuelve la app con el proveedor de autenticación */}
+      <App />
+    </AuthProvider>
+  </React.StrictMode>,
+);

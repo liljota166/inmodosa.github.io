@@ -1,0 +1,155 @@
+inmodosa-app/
+├── public/
+│   ├── index.html
+│   ├── favicon.ico
+│   ├── logo.svg
+│   ├── robots.txt
+│   └── sitemap.xml
+├── src/
+│   ├── assets/
+│   │   ├── images/
+│   │   │   └── inmodosa-logo.svg
+│   │   └── styles/
+│   │       └── index.css (o main.css para Tailwind base)
+│   ├── components/
+│   │   ├── common/
+│   │   │   ├── Header.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   ├── LoadingSpinner.jsx
+│   │   │   ├── PrivateRoute.jsx
+│   │   │   ├── RoleBasedRoute.jsx
+│   │   │   ├── AnimatedLogo.jsx
+│   │   │   └── NotificationBell.jsx
+│   │   ├── auth/
+│   │   │   ├── LoginForm.jsx
+│   │   │   └── RegisterForm.jsx
+│   │   ├── dashboard/
+│   │   │   ├── StudentDashboardSummary.jsx
+│   │   │   ├── TeacherDashboardSummary.jsx
+│   │   │   └── AdminDashboardSummary.jsx
+│   │   ├── forms/
+│   │   │   ├── CourseForm.jsx
+│   │   │   ├── TaskForm.jsx
+│   │   │   ├── GradeForm.jsx
+│   │   │   └── UserForm.jsx
+│   │   ├── ui/
+│   │   │   ├── Button.jsx
+│   │   │   ├── Input.jsx
+│   │   │   ├── Select.jsx
+│   │   │   ├── Modal.jsx
+│   │   │   ├── Card.jsx
+│   │   │   └── Table.jsx
+│   │   └── senaconvenio/
+│   │       ├── SenaProgramCard.jsx
+│   │       └── SenaApplicationForm.jsx
+│   ├── hooks/
+│   │   ├── useAuth.js
+│   │   ├── useFirestore.js
+│   │   └── useNotifications.js
+│   ├── layouts/
+│   │   ├── AuthLayout.jsx
+│   │   └── DashboardLayout.jsx
+│   ├── pages/
+│   │   ├── public/
+│   │   │   ├── LandingPage.jsx
+│   │   │   └── ContactPage.jsx
+│   │   │   └── LegalPage.jsx (Reglamento)
+│   │   │   └── SenaPage.jsx
+│   │   ├── auth/
+│   │   │   ├── LoginPage.jsx
+│   │   │   └── RegisterPage.jsx
+│   │   │   └── VerifyEmailPage.jsx
+│   │   │   └── ForgotPasswordPage.jsx
+│   │   ├── dashboard/
+│   │   │   ├── StudentDashboard.jsx
+│   │   │   ├── TeacherDashboard.jsx
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   ├── ProfilePage.jsx (común para todos)
+│   │   │   ├── MessagesPage.jsx
+│   │   │   ├── CalendarPage.jsx
+│   │   │   └── NotificationsPage.jsx
+│   │   ├── student/
+│   │   │   ├── StudentGrades.jsx
+│   │   │   ├── StudentTasks.jsx
+│   │   │   ├── StudentEnrollmentValue.jsx
+│   │   ├── teacher/
+│   │   │   ├── TeacherCourses.jsx
+│   │   │   ├── TeacherTasksManagement.jsx
+│   │   │   ├── TeacherGradeStudents.jsx
+│   │   │   └── TeacherResources.jsx
+│   │   ├── admin/
+│   │   │   ├── AdminUsers.jsx
+│   │   │   ├── AdminCourses.jsx
+│   │   │   ├── AdminEnrollments.jsx
+│   │   │   ├── AdminConvenios.jsx
+│   │   │   └── AdminReports.jsx
+│   │   ├── enrollment/
+│   │   │   └── EnrollmentValueConsult.jsx (Ruta pública/privada para consultar matrícula)
+│   │   ├── community/
+│   │   │   ├── CommunityPage.jsx
+│   │   │   └── PostDetail.jsx
+│   │   └── NotFoundPage.jsx
+│   ├── services/
+│   │   ├── authService.js
+│   │   ├── userService.js
+│   │   ├── courseService.js
+│   │   ├── gradeService.js
+│   │   ├── taskService.js
+│   │   ├── storageService.js
+│   │   ├── enrollmentService.js
+│   │   ├── senaService.js
+│   │   ├── chatService.js
+│   │   ├── calendarService.js
+│   │   ├── notificationService.js
+│   │   ├── communityService.js
+│   │   └── reportService.js
+│   ├── contexts/
+│   │   ├── AuthContext.jsx
+│   │   └── ThemeContext.jsx (opcional)
+│   ├── utils/
+│   │   ├── helpers.js
+│   │   ├── constants.js
+│   │   ├── validators.js
+│   │   └── roles.js
+│   ├── App.jsx
+│   ├── main.jsx (o index.js)
+│   └── firebaseConfig.js
+├── scripts/
+│   ├── seed-firestore.js (para datos de prueba)
+│   └── generate-sitemap.js
+├── infra/
+│   ├── README.md (Guía de configuración de Firebase)
+│   ├── firebase-rules/
+│   │   ├── firestore.rules
+│   │   └── storage.rules
+│   └── firebase-functions/ (opcional si se usa Cloud Functions)
+│       └── index.js
+├── docs/
+│   ├── architecture.md
+│   ├── api-endpoints.md (si se usaran Cloud Functions REST)
+│   ├── deployment-guide.md
+│   └── COMMIT_HISTORY.md
+├── .github/
+│   └── workflows/
+│       └── firebase-deploy.yml (CI/CD con GitHub Actions)
+├── tests/
+│   ├── components/
+│   │   ├── common/
+│   │   │   └── Header.test.jsx
+│   │   ├── forms/
+│   │   │   └── LoginForm.test.jsx
+│   │   └── enrollment/
+│   │       └── EnrollmentValueConsult.test.jsx
+│   └── services/
+│       └── authService.test.js
+├── .env.example
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── tailwind.config.js
+├── postcss.config.js
+├── firebase.json
+├── .firebaserc
+├── README.md
+└── CHANGELOG.md
+└── LICENSE

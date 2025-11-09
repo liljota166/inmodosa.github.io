@@ -1,0 +1,64 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useAuth } from './contexts/AuthContext'; // Importar el hook de autenticación
+import LandingPage from './pages/public/LandingPage';
+import LoginPage from './pages/auth/LoginPage';
+import RegisterPage from './pages/auth/RegisterPage';
+import StudentDashboard from './pages/dashboard/StudentDashboard';
+import TeacherDashboard from './pages/dashboard/TeacherDashboard';
+import AdminDashboard from './pages/dashboard/AdminDashboard';
+import SenaPage from './pages/public/SenaPage';
+import EnrollmentValueConsult from './pages/enrollment/EnrollmentValueConsult';
+import NotFoundPage from './pages/NotFoundPage';
+import PrivateRoute from './components/common/PrivateRoute'; // Componente de ruta privada
+import RoleBasedRoute from './components/common/RoleBasedRoute'; // Componente de ruta basada en rol
+import Header from './components/common/Header';
+import Footer from './components/common/Footer';
+
+function App() {
+  const { currentUser, loading } = useAuth(); // Obtener el estado de autenticación
+
+  if (loading) {
+    // Puedes mostrar un spinner de carga global aquí
+    return (
+      <div className="flex justify-center items-center min-h-screen bg-gray-900 text-white">
+        Cargando aplicación...
+      </div>
+    );
+  }
+
+  return (
+    <Router>
+      <div className="flex flex-col min-h-screen bg-gray-900 text-gray-200">
+        <Header />
+        <main className="flex-grow">
+          <Routes>
+            {/* Rutas Públicas */}
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/sena" element={<SenaPage />} />
+            <Route path="/matricula/consultar" element={<EnrollmentValueConsult />} /> {/* Ruta de consulta pública/privada */}
+            {/* ... otras rutas públicas como Contacto, Reglamento */}
+
+            {/* Rutas Protegidas */}
+            <Route element={<PrivateRoute />}>
+              <Route path="/dashboard" element={<RoleBasedRoute />}>
+                <Route path="student/*" element={<StudentDashboard />} />
+                <Route path="teacher/*" element={<TeacherDashboard />} />
+                <Route path="admin/*" element={<AdminDashboard />} />
+              </Route>
+              {/* Rutas específicas para roles dentro de los dashboards se definirán dentro de cada Dashboard Component */}
+            </Route>
+
+            {/* Catch-all para 404 */}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
+  );
+}
+
+export default App;

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+
+<style id="webmakerstyle">
+/* ======== ESTILOS GENERALES ======== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0A2A66;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ======== ENCABEZADO ======== */
+header {
+  background-color: #0A2A66;
+  color: #ffffff;
+  text-align: center;
+  padding: 1.5rem 0;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* ======== CONTENEDOR PRINCIPAL ======== */
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* ======== TARJETA (Login, Panel, etc.) ======== */
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+/* ======== TITULOS Y TEXTOS ======== */
+h2 {
+  margin-bottom: 1rem;
+  color: #0A2A66;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+/* ======== BOTONES ======== */
+button {
+  background-color: #0A2A66;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.2rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #113C9E;
+}
+
+/* ======== INPUTS ======== */
+input, select {
+  width: 100%;
+  padding: 0.7rem;
+  margin-bottom: 1rem;
+  border: 1.5px solid #0A2A66;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+}
+
+input:focus, select:focus {
+  border-color: #113C9E;
+}
+
+/* ======== LISTAS DE TAREAS ======== */
+.task-list {
+  text-align: left;
+  margin-top: 1rem;
+}
+
+.task-item {
+  background-color: #f4f6fb;
+  border: 1px solid #0A2A66;
+  border-radius: 8px;
+  padding: 0.8rem;
+  margin-bottom: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-item.completed {
+  background-color: #d9ffe0;
+  text-decoration: line-through;
+  color: #555;
+}
+
+/* ======== PIE DE PÁGINA ======== */
+footer {
+  background-color: #0A2A66;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 500px) {
+  .card {
+    padding: 1.5rem;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+</style>
+</head>
+<body>
+<!--
+INMODOSA - Demo simple (blanco + azul oscuro)
+Archivo: index.html
+Instrucciones: guardar como index.html y abrir en el navegador.
+Todo se guarda en localStorage bajo la clave "inmodosa_data" y "inmodosa_currentUser".
+Este proyecto es puramente de prueba; no hay backend ni autenticación real.
+-->
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>INMODOSA - Demo</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome (íconos) -->
+  <script src="https://kit.fontawesome.com/3b0b9d7a5f.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root{
+      --blue:#0A2A66;
+      --white:#ffffff;
+      --muted:#f3f6fb;
+      --card-shadow: 0 6px 18px rgba(10,42,102,0.08);
+      font-family: 'Poppins', sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--muted);color:#122032;min-height:100vh;line-height:1.35}
+    header{background:var(--blue);color:var(--white);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#0b3b99,#0a2a66);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+    h1{font-size:18px;margin:0}
+    .container{max-width:1100px;margin:22px auto;padding:0 16px}
+    .card{background:var(--white);padding:16px;border-radius:12px;box-shadow:var(--card-shadow);margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:16px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}}
+    .btn{background:var(--blue);color:var(--white);border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn.secondary{background:#e9eef9;color:var(--blue);border:1px solid rgba(10,42,102,0.08)}
+    label{display:block;font-size:13px;margin-bottom:6px}
+    input[type="text"], input[type="date"], select, textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef8;background:#fff}
+    .tasks-list{display:flex;flex-direction:column;gap:10px}
+    .task{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border-radius:8px;border:1px solid #eef4ff;background:#fbfdff}
+    .task .left{display:flex;gap:12px;align-items:center}
+    .badge{background:#e8f0ff;color:var(--blue);padding:6px 10px;border-radius:999px;font-weight:600;font-size:13px}
+    .small{font-size:13px;color:#5d6b7a}
+    .hidden{display:none}
+    .top-actions{display:flex;gap:10px;align-items:center}
+    .profile{display:flex;align-items:center;gap:10px}
+    .avatar{width:44px;height:44px;border-radius:8px;background:#dbe8ff;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--blue)}
+    .toast{position:fixed;right:18px;bottom:18px;background:var(--blue);color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 6px 18px rgba(10,42,102,0.15);z-index:999}
+    .field-row{display:flex;gap:10px}
+    .field-row > *{flex:1}
+    .footer{padding:14px 20px;text-align:center;color:#44566b;font-size:13px}
+    /* login card centering for small demos */
+    .center-screen{min-height:calc(100vh - 76px);display:flex;align-items:center;justify-content:center;padding:20px}
+    .link-like{background:none;border:none;color:var(--blue);cursor:pointer;font-weight:600;padding:6px}
+    .small-muted{font-size:13px;color:#6a7a93}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">IM</div>
+      <div>
+        <h1>INMODOSA — Demo</h1>
+        <div class="small">Plataforma escolar (demo local)</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div id="userArea" class="profile hidden">
+        <div class="avatar" id="avatarLetter">A</div>
+        <div>
+          <div id="displayName" style="font-weight:600"></div>
+          <div class="small-muted" id="displayRole"></div>
+        </div>
+      </div>
+      <button id="btnLogout" class="btn secondary hidden">Salir</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN / REGISTER -->
+    <div id="loginView" class="card center-screen">
+      <div style="max-width:520px;margin:0 auto">
+        <h2 style="margin-top:0">Bienvenido a INMODOSA (demo)</h2>
+        <p class="small-muted">Ingresa tu nombre y elige un rol para probar la plataforma.</p>
+
+        <div style="margin-top:12px">
+          <label for="nameInput">Nombre</label>
+          <input id="nameInput" type="text" placeholder="Ej: Douglas" />
+        </div>
+
+        <div style="margin-top:12px">
+          <label for="roleSelect">Rol</label>
+          <select id="roleSelect">
+            <option value="alumno">Alumno</option>
+            <option value="docente">Docente</option>
+          </select>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:8px">
+          <button id="btnEnter" class="btn">Entrar</button>
+          <button id="btnDemoData" class="btn secondary">Cargar demo</button>
+        </div>
+
+        <p class="small-muted" style="margin-top:12px">
+          Esta demo guarda datos en tu navegador (localStorage). Para que otros lo usen públicamente, sube este archivo a un hosting público (GitHub Pages o Netlify).
+        </p>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="hidden">
+      <div class="grid">
+        <div>
+          <!-- Main area -->
+          <div id="mainArea" class="card">
+            <!-- Dynamic header -->
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <div>
+                <div id="welcomeTitle" style="font-size:16px;font-weight:600">Hola</div>
+                <div class="small-muted" id="welcomeSubtitle">Panel</div>
+              </div>
+              <div class="controls">
+                <button id="btnAddTaskPanel" class="btn secondary hidden"><i class="fa fa-plus"></i> Nueva tarea</button>
+                <button id="btnMessages" class="btn secondary hidden"><i class="fa fa-envelope"></i> Mensajes</button>
+                <button id="btnExport" class="btn secondary"><i class="fa fa-file-export"></i> Exportar JSON</button>
+              </div>
+            </div>
+
+            <!-- Content sections -->
+            <div id="studentView" class="hidden" style="margin-top:16px">
+              <div class="card">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <div>
+                    <div style="font-weight:700" id="studentNameCard">Alumno</div>
+                    <div class="small-muted">Tareas asignadas</div>
+                  </div>
+                  <div class="badge" id="completedCount">0 completadas</div>
+                </div>
+              </div>
+
+              <div style="margin-top:12px">
+                <div class="card">
+                  <h3 style="margin:0 0 8px 0">Tareas</h3>
+                  <div id="tasksList" class="tasks-list"></div>
+                  <div id="noTasks" class="small-muted" style="padding:8px">No hay tareas todavía.</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="teacherView" class="hidden" style="margin-top:16px">
+              <div class="card">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <div>
+                    <div style="font-weight:700" id="teacherNameCard">Docente</div>
+                    <div class="small-muted">Crear nuevas tareas para alumnos</div>
+                  </div>
+                </div>
+
+                <div style="margin-top:12px">
+                  <label for="taskTitle">Título de la tarea</label>
+                  <input id="taskTitle" type="text" placeholder="Ej: Entregar resumen" />
+                </div>
+
+                <div style="margin-top:10px" class="field-row">
+                  <div>
+                    <label for="taskDue">Fecha de entrega</label>
+                    <input id="taskDue" type="date" />
+                  </div>
+                  <div>
+                    <label for="taskPoints">Puntos (opcional)</label>
+                    <input id="taskPoints" type="text" placeholder="10" />
+                  </div>
+                </div>
+
+                <div style="margin-top:12px;display:flex;gap:8px">
+                  <button id="btnCreateTask" class="btn">Agregar tarea</button>
+                  <button id="btnClearAll" class="btn secondary">Borrar datos demo</button>
+                </div>
+              </div>
+
+              <div style="margin-top:12px" class="card">
+                <h3 style="margin:0 0 8px 0">Tareas existentes</h3>
+                <div id="teacherTasksList" class="tasks-list"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right column -->
+        <aside>
+          <div class="card">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="avatar" id="sideAvatar">A</div>
+              <div>
+                <div id="sideName" style="font-weight:700">Nombre</div>
+                <div class="small-muted" id="sideRole">Rol</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px">
+              <div class="small-muted">Historial</div>
+              <div id="activityFeed" style="margin-top:8px;display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button id="btnGoToLogin" class="btn secondary">Cambiar usuario</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="card">
+            <h4 style="margin:0 0 8px 0">Información</h4>
+            <div class="small-muted">Demo guarda todo localmente. Para compartirlo públicamente sube este archivo a GitHub Pages o Netlify.</div>
+            <div style="margin-top:10px">
+              <button id="btnReset" class="btn secondary">Reset demo (borrar todo)</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </main>
+
+  <div class="footer">INMODOSA Demo • Guardado local (localStorage)</div>
+
+  <script>
+    /*********************
+     * INMODOSA - Demo JS
+     * KEY localStorage: "inmodosa_data"
+     * CURRENT USER: "inmodosa_currentUser"
+     *********************/
+
+    // ---------- Helpers ----------
+    const LS_KEY = 'inmodosa_data';
+    const LS_USER = 'inmodosa_currentUser';
+
+    function nowISO(){ return new Date().toISOString(); }
+
+    function toast(msg, time=2200){
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._t);
+      t._t = setTimeout(()=> t.classList.add('hidden'), time);
+    }
+
+    function loadData(){
+      const raw = localStorage.getItem(LS_KEY);
+      if (!raw) {
+        // seed empty structure
+        const seed = {
+          users: [], // {id,name,role,createdAt}
+          tasks: [], // {id,title,due,points,createdBy,createdAt,completedBy:[]}
+          activities: []
+        };
+        localStorage.setItem(LS_KEY, JSON.stringify(seed));
+        return seed;
+      }
+      try { return JSON.parse(raw); } catch(e){ return {users:[],tasks:[],activities:[]}; }
+    }
+
+    function saveData(data){ localStorage.setItem(LS_KEY, JSON.stringify(data)); }
+
+    function saveCurrentUser(u){ localStorage.setItem(LS_USER, JSON.stringify(u)); }
+    function getCurrentUser(){ try{ return JSON.parse(localStorage.getItem(LS_USER)); }catch(e){return null;} }
+
+    function uid(prefix='id'){ return prefix + '_' + Math.random().toString(36).slice(2,9); }
+
+    function addActivity(text){
+      const data = loadData();
+      data.activities.unshift({id:uid('act'),text,at:nowISO()});
+      if (data.activities.length>50) data.activities.pop();
+      saveData(data);
+      renderActivity();
+    }
+
+    // ---------- UI references ----------
+    const loginView = document.getElementById('loginView');
+    const dashboard = document.getElementById('dashboard');
+    const btnEnter = document.getElementById('btnEnter');
+    const btnDemoData = document.getElementById('btnDemoData');
+    const nameInput = document.getElementById('nameInput');
+    const roleSelect = document.getElementById('roleSelect');
+    const userArea = document.getElementById('userArea');
+    const btnLogout = document.getElementById('btnLogout');
+
+    const welcomeTitle = document.getElementById('welcomeTitle');
+    const welcomeSubtitle = document.getElementById('welcomeSubtitle');
+    const displayName = document.getElementById('displayName');
+    const displayRole = document.getElementById('displayRole');
+    const avatarLetter = document.getElementById('avatarLetter');
+    const sideAvatar = document.getElementById('sideAvatar');
+    const sideName = document.getElementById('sideName');
+    const sideRole = document.getElementById('sideRole');
+    const btnAddTaskPanel = document.getElementById('btnAddTaskPanel');
+    const studentView = document.getElementById('studentView');
+    const teacherView = document.getElementById('teacherView');
+    const tasksList = document.getElementById('tasksList');
+    const teacherTasksList = document.getElementById('teacherTasksList');
+    const completedCount = document.getElementById('completedCount');
+    const studentNameCard = document.getElementById('studentNameCard');
+    const teacherNameCard = document.getElementById('teacherNameCard');
+    const activityFeed = document.getElementById('activityFeed');
+
+    const btnCreateTask = document.getElementById('btnCreateTask');
+    const taskTitle = document.getElementById('taskTitle');
+    const taskDue = document.getElementById('taskDue');
+    const taskPoints = document.getElementById('taskPoints');
+
+    const btnGoToLogin = document.getElementById('btnGoToLogin');
+    const btnReset = document.getElementById('btnReset');
+    const btnClearAll = document.getElementById('btnClearAll');
+    const btnMessages = document.getElementById('btnMessages');
+    const btnExport = document.getElementById('btnExport');
+
+    // ---------- Init ----------
+    function init(){
+      // show login or dashboard depending on current user
+      const cur = getCurrentUser();
+      if (cur) { showDashboardFor(cur); }
+      else { showLogin(); }
+      renderActivity();
+    }
+
+    function showLogin(){
+      loginView.classList.remove('hidden');
+      dashboard.classList.add('hidden');
+      userArea.classList.add('hidden');
+      btnLogout.classList.add('hidden');
+    }
+
+    function showDashboardFor(user){
+      loginView.classList.add('hidden');
+      dashboard.classList.remove('hidden');
+      userArea.classList.remove('hidden');
+      btnLogout.classList.remove('hidden');
+
+      // header / side
+      displayName.textContent = user.name;
+      displayRole.textContent = user.role === 'alumno' ? 'Alumno' : 'Docente';
+      avatarLetter.textContent = (user.name || 'U')[0].toUpperCase();
+      sideAvatar.textContent = avatarLetter.textContent;
+      sideName.textContent = user.name;
+      sideRole.textContent = displayRole.textContent;
+
+      // actions show/hide
+      if (user.role === 'docente'){
+        teacherView.classList.remove('hidden');
+        studentView.classList.add('hidden');
+        btnAddTaskPanel.classList.remove('hidden');
+        btnMessages.classList.remove('hidden');
+      } else {
+        teacherView.classList.add('hidden');
+        studentView.classList.remove('hidden');
+        btnAddTaskPanel.classList.add('hidden');
+        btnMessages.classList.remove('hidden');
+      }
+
+      // set welcome
+      welcomeTitle.textContent = `Hola, ${user.name}`;
+      welcomeSubtitle.textContent = user.role === 'alumno' ? 'Panel de alumno' : 'Panel de docente';
+
+      // update lists
+      renderTasksFor(user);
+      renderTeacherTasks();
+      renderActivity();
+    }
+
+    // ---------- Data operations ----------
+    function createUser(name, role){
+      const data = loadData();
+      const u = {id: uid('u'), name: name.trim(), role, createdAt: nowISO()};
+      data.users.push(u);
+      saveData(data);
+      addActivity(`${u.name} se registró (${u.role})`);
+      return u;
+    }
+
+    function findOrCreateUser(name, role){
+      const data = loadData();
+      const existing = data.users.find(x => x.name.toLowerCase() === name.trim().toLowerCase() && x.role === role);
+      if (existing) return existing;
+      return createUser(name, role);
+    }
+
+    function createTask(title, due, points, createdBy){
+      const data = loadData();
+      const t = {id: uid('t'), title: title.trim(), due: due || null, points: points||null, createdBy, createdAt: nowISO(), completedBy: []};
+      data.tasks.unshift(t);
+      saveData(data);
+      addActivity(`Tarea creada: ${t.title}`);
+      return t;
+    }
+
+    function toggleComplete(taskId, userId){
+      const data = loadData();
+      const t = data.tasks.find(x => x.id === taskId);
+      if (!t) return;
+      const idx = t.completedBy.indexOf(userId);
+      if (idx === -1) {
+        t.completedBy.push(userId);
+        addActivity(`Tarea "${t.title}" completada por ${getUserName(userId)}`);
+      } else {
+        t.completedBy.splice(idx,1);
+        addActivity(`Tarea "${t.title}" desmarcada por ${getUserName(userId)}`);
+      }
+      saveData(data);
+      renderTasksFor(getCurrentUser());
+      renderTeacherTasks();
+    }
+
+    function getUserName(userId){
+      const data = loadData();
+      const u = data.users.find(x => x.id === userId);
+      return u ? u.name : 'Usuario';
+    }
+
+    // ---------- Render ----------
+    function renderTasksFor(user){
+      const data = loadData();
+      const tasks = data.tasks;
+      tasksList.innerHTML = '';
+      if (!tasks || tasks.length===0) {
+        document.getElementById('noTasks').classList.remove('hidden');
+        completedCount.textContent = '0 completadas';
+        studentNameCard.textContent = user.name;
+        return;
+      }
+      document.getElementById('noTasks').classList.add('hidden');
+      let completed = 0;
+      tasks.forEach(t => {
+        const done = t.completedBy.includes(user.id);
+        if (done) completed++;
+        const el = document.createElement('div');
+        el.className = 'task';
+        el.innerHTML = `
+          <div class="left">
+            <div style="display:flex;flex-direction:column">
+              <div style="font-weight:600">${t.title}</div>
+              <div class="small">${t.due ? 'Entrega: ' + t.due : ''}${t.points ? ' • ' + t.points + ' pts' : ''}</div>
+              <div class="small-muted" style="margin-top:6px">Creada por: ${getUserName(t.createdBy)}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="small-muted" style="font-size:13px">${t.completedBy.length} completaron</div>
+            <button class="btn" data-id="${t.id}" style="padding:8px 10px">${done ? 'Desmarcar' : 'Marcar'}</button>
+          </div>
+        `;
+        const btn = el.querySelector('button');
+        btn.addEventListener('click', ()=> {
+          toggleComplete(t.id, user.id);
+        });
+        tasksList.appendChild(el);
+      });
+      completedCount.textContent = `${completed} completadas`;
+      studentNameCard.textContent = user.name;
+    }
+
+    function renderTeacherTasks(){
+      const data = loadData();
+      teacherTasksList.innerHTML = '';
+      if (!data.tasks.length){
+        teacherTasksList.innerHTML = '<div class="small-muted">Sin tareas</div>'; return;
+      }
+      data.tasks.forEach(t => {
+        const el = document.createElement('div');
+        el.className = 'task';
+        el.innerHTML = `
+          <div class="left">
+            <div style="display:flex;flex-direction:column">
+              <div style="font-weight:600">${t.title}</div>
+              <div class="small">${t.due ? 'Entrega: ' + t.due : ''}${t.points ? ' • ' + t.points + ' pts' : ''}</div>
+              <div class="small-muted" style="margin-top:6px">Asignada: ${new Date(t.createdAt).toLocaleString()}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="small-muted" style="font-size:13px">${t.completedBy.length} completaron</div>
+            <button class="btn secondary" data-action="delete" data-id="${t.id}">Eliminar</button>
+          </div>
+        `;
+        const btnDelete = el.querySelector('button[data-action="delete"]');
+        btnDelete.addEventListener('click', ()=> {
+          deleteTask(t.id);
+        });
+        teacherTasksList.appendChild(el);
+      });
+    }
+
+    function renderActivity(){
+      const data = loadData();
+      activityFeed.innerHTML = '';
+      (data.activities || []).slice(0,8).forEach(a => {
+        const d = document.createElement('div');
+        d.className = 'small-muted';
+        d.textContent = `• ${a.text}`;
+        activityFeed.appendChild(d);
+      });
+    }
+
+    // ---------- Actions ----------
+    btnEnter.addEventListener('click', ()=>{
+      const name = nameInput.value.trim();
+      const role = roleSelect.value;
+      if (!name){ toast('Escribe tu nombre'); return; }
+      const u = findOrCreateUser(name, role);
+      saveCurrentUser(u);
+      toast(`Bienvenido, ${u.name}`);
+      showDashboardFor(u);
+    });
+
+    btnLogout.addEventListener('click', ()=>{
+      localStorage.removeItem(LS_USER);
+      toast('Sesión cerrada');
+      setTimeout(showLogin,300);
+    });
+
+    btnGoToLogin.addEventListener('click', ()=>{
+      localStorage.removeItem(LS_USER);
+      showLogin();
+    });
+
+    btnCreateTask.addEventListener('click', ()=>{
+      const cur = getCurrentUser();
+      if (!cur || cur.role !== 'docente'){ toast('Solo docentes pueden crear tareas'); return; }
+      const title = taskTitle.value.trim();
+      const due = taskDue.value || null;
+      const points = taskPoints.value.trim() || null;
+      if (!title){ toast('Agrega un título'); return; }
+      createTask(title, due, points, cur.id);
+      taskTitle.value = ''; taskDue.value = ''; taskPoints.value = '';
+      renderTeacherTasks();
+      renderTasksFor(cur); // not necessary but safe
+      toast('Tarea agregada ✅');
+    });
+
+    function deleteTask(taskId){
+      const data = loadData();
+      const i = data.tasks.findIndex(x=>x.id===taskId);
+      if (i===-1) return;
+      const title = data.tasks[i].title;
+      data.tasks.splice(i,1);
+      saveData(data);
+      addActivity(`Tarea eliminada: ${title}`);
+      renderTeacherTasks();
+      const cur = getCurrentUser();
+      if (cur) renderTasksFor(cur);
+      toast('Tarea eliminada');
+    }
+
+    btnReset.addEventListener('click', ()=>{
+      if (!confirm('Borrar todo los datos de la demo en este navegador?')) return;
+      localStorage.removeItem(LS_KEY);
+      localStorage.removeItem(LS_USER);
+      toast('Datos borrados');
+      setTimeout(()=>location.reload(),700);
+    });
+
+    btnClearAll.addEventListener('click', ()=>{
+      if (!confirm('Eliminar todas las tareas del demo?')) return;
+      const data = loadData();
+      data.tasks = [];
+      saveData(data);
+      toast('Tareas eliminadas');
+      renderTeacherTasks();
+      const cur = getCurrentUser();
+      if (cur) renderTasksFor(cur);
+    });
+
+    // Export JSON
+    btnExport.addEventListener('click', ()=>{
+      const data = loadData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'inmodosa_demo_export.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast('Exportado JSON');
+    });
+
+    // Demo seed
+    btnDemoData.addEventListener('click', ()=>{
+      if (!confirm('Cargar datos de ejemplo? Esto agregará usuarios y tareas demo.')) return;
+      const data = loadData();
+      // sample users
+      const u1 = {id:uid('u'),name:'Mateo',role:'alumno',createdAt:nowISO()};
+      const u2 = {id:uid('u'),name:'Camila',role:'alumno',createdAt:nowISO()};
+      const d1 = {id:uid('u'),name:'Profe Lina',role:'docente',createdAt:nowISO()};
+      data.users = data.users.concat([u1,u2,d1]);
+      // sample tasks
+      const t1 = {id:uid('t'),title:'Resumen - Cap.1',due:new Date(Date.now()+86400000).toISOString().slice(0,10),points:'10',createdBy:d1.id,createdAt:nowISO(),completedBy:[]};
+      const t2 = {id:uid('t'),title:'Ejercicios Álgebra',due:new Date(Date.now()+3*86400000).toISOString().slice(0,10),points:'15',createdBy:d1.id,createdAt:nowISO(),completedBy:[]};
+      const t3 = {id:uid('t'),title:'Proyecto equipo',due:new Date(Date.now()+7*86400000).toISOString().slice(0,10),points:'30',createdBy:d1.id,createdAt:nowISO(),completedBy:[]};
+      data.tasks = data.tasks.concat([t1,t2,t3]);
+      data.activities = data.activities || [];
+      data.activities.unshift({id:uid('act'),text:'Datos demo cargados',at:nowISO()});
+      saveData(data);
+      toast('Datos demo cargados');
+    });
+
+    // Clicking messages (small demo)
+    btnMessages.addEventListener('click', ()=>{
+      const cur = getCurrentUser();
+      if (!cur){ toast('Inicia sesión'); return; }
+      const msg = prompt('Enviar mensaje rápido (demo): escribe tu mensaje');
+      if (!msg) return;
+      addActivity(`${cur.name} envió un mensaje: ${msg}`);
+      toast('Mensaje enviado (demo)');
+    });
+
+    // Initialize app on load
+    (function boot(){
+      // if no data yet, create minimal seed to avoid empty UX
+      const d = loadData();
+      if (!d.users.length && !d.tasks.length && !d.activities.length){
+        d.activities = [{id:uid('act'),text:'Bienvenido a INMODOSA demo',at:nowISO()}];
+        saveData(d);
+      }
+      init();
+    })();
+
+    // allow Enter key on login
+    nameInput.addEventListener('keydown', (e)=>{ if (e.key==='Enter') btnEnter.click(); });
+
+    // Ensure UI rerenders when localStorage changed externally
+    window.addEventListener('storage', ()=> init());
+
+    // prevent accidental data loss on close? (optional)
+    // window.addEventListener('beforeunload', (e)=>{ /* comment out for now */ });
+
+  </script>
+</body>
+</html>
+
+
+<script>// ===================== INMODOSA - SCRIPT PRINCIPAL ===================== //
+// Todo se almacena en localStorage para mantener los datos de prueba.
+
+// Elementos principales
+const app = document.getElementById("app");
+
+// ===================== PANTALLA DE LOGIN ===================== //
+function mostrarLogin() {
+  app.innerHTML = `
+    <div class="card">
+      <h2>Bienvenido a INMODOSA</h2>
+      <p>Inicia sesión para continuar</p>
+      <input id="nombre" type="text" placeholder="Tu nombre">
+      <select id="rol">
+        <option value="alumno">Alumno</option>
+        <option value="docente">Docente</option>
+      </select>
+      <button onclick="login()">Entrar</button>
+    </div>
+  `;
+}
+
+function login() {
+  const nombre = document.getElementById("nombre").value.trim();
+  const rol = document.getElementById("rol").value;
+
+  if (nombre === "") {
+    alert("Por favor ingresa tu nombre.");
+    return;
+  }
+
+  const usuario = { nombre, rol };
+  localStorage.setItem("usuario", JSON.stringify(usuario));
+
+  if (rol === "alumno") mostrarPanelAlumno();
+  else mostrarPanelDocente();
+}
+
+// ===================== PANEL DE ALUMNO ===================== //
+function mostrarPanelAlumno() {
+  const usuario = JSON.parse(localStorage.getItem("usuario"));
+  const tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+
+  let listaTareas = tareas
+    .map((t, i) => `
+      <div class="task-item ${t.completada ? "completed" : ""}">
+        <span>${t.nombre}</span>
+        ${
+          t.completada
+            ? `<small>Completada ✅</small>`
+            : `<button onclick="completarTarea(${i})">Marcar</button>`
+        }
+      </div>
+    `)
+    .join("");
+
+  if (tareas.length === 0) listaTareas = `<p>No hay tareas asignadas.</p>`;
+
+  app.innerHTML = `
+    <div class="card">
+      <h2>👋 Hola, ${usuario.nombre}</h2>
+      <p>Rol: <b>Alumno</b></p>
+      <h3>Tareas Asignadas</h3>
+      <div class="task-list">${listaTareas}</div>
+      <br>
+      <button onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  `;
+}
+
+function completarTarea(index) {
+  const tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+  tareas[index].completada = true;
+  localStorage.setItem("tareas", JSON.stringify(tareas));
+  mostrarPanelAlumno();
+}
+
+// ===================== PANEL DE DOCENTE ===================== //
+function mostrarPanelDocente() {
+  const usuario = JSON.parse(localStorage.getItem("usuario"));
+  const tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+
+  let listaTareas = tareas
+    .map((t) => `<div class="task-item ${t.completada ? "completed" : ""}">
+        <span>${t.nombre}</span>
+        <small>${t.completada ? "Completada ✅" : "Pendiente ⏳"}</small>
+      </div>`)
+    .join("");
+
+  if (tareas.length === 0) listaTareas = `<p>No hay tareas creadas.</p>`;
+
+  app.innerHTML = `
+    <div class="card">
+      <h2>👩‍🏫 Bienvenido, ${usuario.nombre}</h2>
+      <p>Rol: <b>Docente</b></p>
+
+      <h3>Agregar nueva tarea</h3>
+      <input id="nuevaTarea" type="text" placeholder="Título de la tarea">
+      <button onclick="agregarTarea()">Agregar</button>
+
+      <h3 style="margin-top:1.5rem;">Tareas creadas</h3>
+      <div class="task-list">${listaTareas}</div>
+
+      <br>
+      <button onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  `;
+}
+
+function agregarTarea() {
+  const input = document.getElementById("nuevaTarea");
+  const nombre = input.value.trim();
+
+  if (nombre === "") {
+    alert("Escribe un nombre para la tarea.");
+    return;
+  }
+
+  const tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+  tareas.push({ nombre, completada: false });
+  localStorage.setItem("tareas", JSON.stringify(tareas));
+  input.value = "";
+  alert("Tarea agregada ✅");
+  mostrarPanelDocente();
+}
+
+// ===================== CERRAR SESIÓN ===================== //
+function cerrarSesion() {
+  localStorage.removeItem("usuario");
+  mostrarLogin();
+}
+
+// ===================== INICIO AUTOMÁTICO ===================== //
+window.onload = () => {
+  const usuario = JSON.parse(localStorage.getItem("usuario"));
+  if (!usuario) {
+    mostrarLogin();
+  } else if (usuario.rol === "alumno") {
+    mostrarPanelAlumno();
+  } else {
+    mostrarPanelDocente();
+  }
+};
+
+//# sourceURL=userscript.js
+</script>
+</body>
+</html>

@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+
+<style id="webmakerstyle">
+/* Variables CSS */
+:root {
+    --primary-color: #4CAF50; /* Verde institucional */
+    --secondary-color: #212529; /* Negro oscuro para fondos */
+    --accent-color: #FFC107; /* Amarillo para acentos */
+    --background-dark: #1a1a1a; /* Fondo principal */
+    --card-background: #2c2c2c; /* Fondo de tarjetas */
+    --text-color: #e0e0e0; /* Color de texto principal */
+    --light-text-color: #a0a0a0; /* Color de texto secundario */
+    --border-color: #444; /* Color de bordes */
+    --danger-color: #dc3545; /* Rojo para acciones peligrosas */
+    --success-color: #28a745; /* Verde para éxito */
+    --info-color: #17a2b8; /* Azul para información */
+    --warning-color: #ffc107; /* Amarillo para advertencias */
+
+    --header-height: 70px;
+}
+
+/* Base */
+body {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-dark);
+    color: var(--text-color);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+a:hover {
+    color: var(--success-color);
+}
+
+button, input[type="submit"] {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+button:hover, input[type="submit"]:hover {
+    transform: translateY(-2px);
+}
+button:active, input[type="submit"]:active {
+    transform: translateY(0);
+}
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Botones */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+.btn-primary:hover {
+    background-color: var(--success-color);
+}
+
+.btn-secondary {
+    background-color: var(--card-background);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+.btn-secondary:hover {
+    background-color: #3a3a3a;
+    color: #fff;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: #fff;
+}
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+.btn-sena {
+    background-color: #FFC107; /* Amarillo SENA */
+    color: var(--secondary-color);
+}
+.btn-sena:hover {
+    background-color: #e0a800;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+.btn-small {
+    padding: 8px 15px;
+    font-size: 0.9em;
+}
+
+/* Formularios */
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="email"],
+.form-group input[type="date"],
+.form-group input[type="datetime-local"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: #3a3a3a;
+    color: var(--text-color);
+    font-size: 1em;
+    box-sizing: border-box; /* Asegura que el padding no aumente el ancho */
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--light-text-color);
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.5); /* Sombra verde */
+}
+
+/* Mensajes de Formulario */
+.auth-message {
+    margin-top: 15px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+.auth-message.success {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+}
+.auth-message.error {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+}
+
+/* Header */
+.app-header {
+    background-color: var(--secondary-color);
+    color: #fff;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.logo img {
+    height: 40px; /* Tamaño del logo */
+    margin-right: 10px;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+.main-nav .nav-item a {
+    color: var(--light-text-color);
+    font-weight: 600;
+    padding: 5px 0;
+    position: relative;
+}
+.main-nav .nav-item a:hover {
+    color: var(--primary-color);
+}
+.main-nav .nav-item a.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+.user-avatar-small {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-color);
+    vertical-align: middle;
+}
+.user-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+.user-display button {
+    margin-left: 10px;
+}
+.mobile-menu-toggle {
+    display: none; /* Oculto en escritorio */
+    background: transparent;
+    color: var(--primary-color);
+    font-size: 1.5em;
+    padding: 5px 10px;
+}
+
+/* Footer */
+.app-footer {
+    background-color: var(--secondary-color);
+    color: var(--light-text-color);
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid var(--border-color);
+    margin-top: auto; /* Empuja el footer hacia abajo */
+}
+
+/* Main Content */
+.app-main {
+    padding: 40px 0;
+    flex-grow: 1; /* Permite que el contenido principal ocupe el espacio restante */
+}
+
+.page-section {
+    margin-bottom: 40px;
+    animation: fadeIn 0.5s ease-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Landing Page */
+.landing-section {
+    text-align: center;
+    padding: 60px 0;
+}
+.landing-content h1 {
+    font-size: 3em;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+.mission-vision {
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+    font-size: 1.1em;
+    color: var(--light-text-color);
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.mission-vision i {
+    color: var(--accent-color);
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.sena-convenio-banner {
+    background: linear-gradient(135deg, var(--primary-color), #28a745);
+    padding: 30px;
+    border-radius: 15px;
+    color: #fff;
+    margin: 40px auto;
+    max-width: 900px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+.sena-convenio-banner h3 {
+    font-size: 2.2em;
+    margin-top: 0;
+    color: #fff;
+}
+.sena-convenio-banner p {
+    font-size: 1.1em;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+.sena-logo {
+    height: 60px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 5px rgba(0,0,0,0.3));
+}
+
+.landing-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.contact-info {
+    margin-top: 60px;
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.contact-info h3 {
+    color: var(--primary-color);
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+.contact-info p {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.contact-info i {
+    margin-right: 15px;
+    color: var(--accent-color);
+    font-size: 1.2em;
+}
+.google-map {
+    margin-top: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* Modales */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 2000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+.modal-content {
+    background-color: var(--card-background);
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    position: relative;
+    animation: slideInFromTop 0.3s ease;
+}
+@keyframes slideInFromTop {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.close-button {
+    color: var(--light-text-color);
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    cursor: pointer;
+}
+.close-button:hover,
+.close-button:focus {
+    color: var(--danger-color);
+    text-decoration: none;
+}
+.modal-content h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 2em;
+}
+
+/* Dashboard Layout */
+.dashboard-section {
+    display: flex;
+    gap: 30px;
+    padding-top: 20px;
+}
+.sidebar {
+    background-color: var(--card-background);
+    border-radius: 12px;
+    padding: 20px;
+    width: 250px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    height: fit-content; /* Para que no ocupe toda la altura si el contenido es corto */
+    position: sticky;
+    top: calc(var(--header-height) + 20px); /* Ajusta para que sea sticky debajo del header */
+}
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.sidebar nav li {
+    margin-bottom: 10px;
+}
+.sidebar nav li a, .sidebar nav li button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    width: 100%; /* Asegura que el botón/enlace ocupe el ancho completo */
+    text-align: left;
+    background-color: transparent; /* Resetea el background de los botones */
+    border: none;
+}
+.sidebar nav li a:hover,
+.sidebar nav li button:hover,
+.sidebar nav li a.active-link {
+    background-color: rgba(76, 175, 80, 0.2); /* Verde semitransparente */
+    color: var(--primary-color);
+}
+.sidebar nav li i {
+    font-size: 1.1em;
+    width: 20px; /* Alinea los íconos */
+    text-align: center;
+}
+
+.dashboard-content {
+    flex-grow: 1;
+    background-color: var(--card-background);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.dashboard-content h2, .dashboard-content h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+.dashboard-content h3 {
+    font-size: 1.6em;
+}
+
+.dashboard-page {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Card */
+.card {
+    background-color: #3a3a3a;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
+}
+
+/* Profile Page */
+.profile-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 4px solid var(--primary-color);
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.4);
+}
+.profile-header h3 {
+    font-size: 2.2em;
+    margin-bottom: 8px;
+    color: #fff;
+}
+.profile-header p {
+    font-size: 1.1em;
+    color: var(--light-text-color);
+    margin-bottom: 5px;
+}
+.profile-header .btn {
+    margin-top: 15px;
+}
+.profile-activity h4 {
+    color: var(--accent-color);
+    font-size: 1.4em;
+    margin-bottom: 15px;
+}
+#activity-log {
+    list-style: none;
+    padding: 0;
+}
+#activity-log li {
+    background-color: #3a3a3a;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border-color);
+}
+#activity-log li i {
+    color: var(--primary-color);
+}
+
+/* Data Tables */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden; /* Para que los bordes redondeados se apliquen a thead/tbody */
+}
+.data-table th, .data-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+.data-table th {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+.data-table tbody tr:nth-child(even) {
+    background-color: #3a3a3a;
+}
+.data-table tbody tr:hover {
+    background-color: #4c4c4c;
+}
+.data-table .action-buttons {
+    display: flex;
+    gap: 8px;
+}
+.data-table .action-buttons .btn {
+    padding: 6px 10px;
+    font-size: 0.85em;
+}
+
+/* Grades Page */
+.grade-summary {
+    background-color: #3a3a3a;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
+}
+.grade-summary p {
+    margin: 0;
+    font-size: 1.1em;
+    color: var(--light-text-color);
+}
+.grade-summary .highlight {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-left: 10px;
+}
+
+/* Task List */
+.task-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+.task-item {
+    background-color: #3a3a3a;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.task-item h4 {
+    color: #fff;
+    margin-top: 0;
+    font-size: 1.3em;
+}
+.task-item p {
+    color: var(--light-text-color);
+    font-size: 0.95em;
+    margin-bottom: 10px;
+}
+.task-item .task-meta {
+    font-size: 0.85em;
+    color: var(--light-text-color);
+    margin-bottom: 15px;
+}
+.task-item .task-meta span {
+    display: block;
+    margin-bottom: 5px;
+}
+.task-item .task-status {
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin-right: 10px;
+    display: inline-block;
+}
+.task-item .status-pending { background-color: rgba(255, 193, 7, 0.2); color: var(--warning-color); }
+.task-item .status-completed { background-color: rgba(40, 167, 69, 0.2); color: var(--success-color); }
+.task-item .status-graded { background-color: rgba(23, 162, 184, 0.2); color: var(--info-color); }
+
+.task-item .btn {
+    margin-top: auto; /* Empuja el botón al final */
+}
+
+/* Calendar View */
+.calendar-view {
+    background-color: #3a3a3a;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+}
+.calendar-events-list h4 {
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+#upcoming-events {
+    list-style: none;
+    padding: 0;
+}
+#upcoming-events li {
+    background-color: #3a3a3a;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border-color);
+}
+#upcoming-events li.event-task i { color: var(--info-color); }
+#upcoming-events li.event-quiz i { color: var(--warning-color); }
+
+/* File Upload Section (Simulada) */
+.file-upload-section {
+    background-color: #3a3a3a;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+.file-upload-section p {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    color: var(--light-text-color);
+}
+.file-upload-section input[type="file"] {
+    display: block;
+    margin: 0 auto 20px auto;
+    padding: 10px;
+    background-color: #212121;
+    border: 1px dashed var(--primary-color);
+    border-radius: 8px;
+    color: var(--text-color);
+    width: 80%;
+    max-width: 400px;
+}
+.upload-status {
+    margin-top: 20px;
+    font-style: italic;
+    color: var(--light-text-color);
+}
+
+/* Teacher Courses */
+.course-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+.course-item {
+    background-color: #3a3a3a;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+.course-item h4 {
+    color: #fff;
+    margin-top: 0;
+    font-size: 1.5em;
+}
+.course-item p {
+    color: var(--light-text-color);
+    font-size: 0.95em;
+    flex-grow: 1;
+}
+
+/* Submissions List (Docente) */
+.submissions-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+.submission-item {
+    background-color: #3a3a3a;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+.submission-item h4 {
+    color: #fff;
+    margin-top: 0;
+    font-size: 1.3em;
+}
+.submission-item .submission-meta {
+    font-size: 0.9em;
+    color: var(--light-text-color);
+    margin-bottom: 10px;
+}
+.submission-item .submission-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+.submission-item .submission-actions input {
+    width: 80px;
+}
+
+/* Admin Data Export */
+.export-status {
+    margin-top: 20px;
+    font-style: italic;
+    color: var(--light-text-color);
+}
+
+/* Badges */
+.badges-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+.badge-item {
+    text-align: center;
+    background-color: #3a3a3a;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+.badge-item i {
+    margin-bottom: 15px;
+}
+.badge-item h4 {
+    color: #fff;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+.badge-item p {
+    font-size: 0.9em;
+    color: var(--light-text-color);
+    margin-bottom: 15px;
+}
+
+/* Mensajería Interna */
+.message-app {
+    display: flex;
+    background-color: #3a3a3a;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    min-height: 500px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.message-sidebar {
+    width: 300px;
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    flex-shrink: 0;
+}
+.message-sidebar h4 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+#conversation-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+#conversation-list li {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background-color: #2c2c2c;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#conversation-list li:hover {
+    background-color: #4c4c4c;
+}
+#conversation-list li.active-chat {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+.message-sidebar .user-avatar-small {
+    border-color: var(--accent-color);
+}
+#conversation-list li.active-chat .user-avatar-small {
+    border-color: #fff;
+}
+
+.message-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+#current-chat-title {
+    color: #fff;
+    font-size: 1.6em;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+.chat-messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+.chat-message {
+    margin-bottom: 15px;
+    max-width: 80%;
+    align-self: flex-start;
+}
+.chat-message.self {
+    align-self: flex-end;
+}
+.chat-message .message-bubble {
+    padding: 12px 18px;
+    border-radius: 20px;
+    background-color: #555;
+    color: #fff;
+    position: relative;
+    font-size: 0.95em;
+}
+.chat-message.self .message-bubble {
+    background-color: var(--primary-color);
+}
+.chat-message .message-author {
+    font-size: 0.8em;
+    color: var(--light-text-color);
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+.chat-message.self .message-author {
+    text-align: right;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.chat-input-form {
+    display: flex;
+    gap: 10px;
+}
+.chat-input-form input {
+    flex-grow: 1;
+}
+
+/* Notificaciones */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.toast {
+    background-color: var(--card-background);
+    color: var(--text-color);
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-left: 5px solid var(--primary-color);
+    min-width: 280px;
+    max-width: 400px;
+    animation: slideInRight 0.4s ease-out forwards, fadeOut 0.5s ease-in 4s forwards;
+    opacity: 0; /* Inicialmente oculto */
+}
+.toast.success { border-color: var(--success-color); }
+.toast.error { border-color: var(--danger-color); }
+.toast.info { border-color: var(--info-color); }
+.toast.warning { border-color: var(--warning-color); }
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.toast i {
+    font-size: 1.5em;
+    color: var(--primary-color);
+}
+.toast.success i { color: var(--success-color); }
+.toast.error i { color: var(--danger-color); }
+.toast.info i { color: var(--info-color); }
+.toast.warning i { color: var(--warning-color); }
+
+.toast-content strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+.notifications-list {
+    list-style: none;
+    padding: 0;
+}
+.notifications-list li {
+    background-color: #3a3a3a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+.notifications-list li.unread {
+    border-left: 5px solid var(--primary-color);
+    font-weight: 600;
+}
+.notifications-list li i {
+    color: var(--primary-color);
+    font-size: 1.2em;
+}
+
+/* Ranking */
+.ranking-table {
+    border-collapse: separate; /* Permite bordes redondeados */
+    border-spacing: 0;
+    margin-top: 20px;
+}
+.ranking-table th:first-child { border-top-left-radius: 8px; }
+.ranking-table th:last-child { border-top-right-radius: 8px; }
+.ranking-table tbody tr:last-child td:first-child { border-bottom-left-radius: 8px; }
+.ranking-table tbody tr:last-child td:last-child { border-bottom-right-radius: 8px; }
+.ranking-table tbody tr.highlight-user {
+    background-color: rgba(76, 175, 80, 0.3); /* Usuario actual resaltado */
+    border: 1px solid var(--primary-color);
+}
+.ranking-table td .badges-container {
+    display: flex;
+    gap: 5px;
+}
+.ranking-table td .badge-icon {
+    font-size: 1.2em;
+    color: var(--accent-color);
+}
+
+/* Utilidades */
+.hidden {
+    display: none !important;
+}
+.mb-4 { margin-bottom: 1rem; }
+.mt-4 { margin-top: 1rem; }
+.btn-block {
+    display: block;
+    width: 100%;
+}
+.text-yellow-500 { color: #FFC107; }
+.text-gray-400 { color: #a0a0a0; }
+.text-3xl { font-size: 1.875rem; /* 30px */ }
+.highlight {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+.mb-4 { margin-bottom: 1rem; }
+
+/* Responsive */
+@media (max-width: 992px) {
+    .sidebar {
+        width: 200px;
+    }
+    .dashboard-section {
+        gap: 20px;
+    }
+    .landing-content h1 {
+        font-size: 2.5em;
+    }
+    .mission-vision {
+        font-size: 1em;
+    }
+    .sena-convenio-banner h3 {
+        font-size: 1.8em;
+    }
+    .sena-convenio-banner p {
+        font-size: 1em;
+    }
+    .message-sidebar {
+        width: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .main-nav {
+        width: 100%;
+    }
+    .main-nav ul {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+        margin-top: 15px;
+        align-items: flex-start;
+        display: none; /* Oculto por defecto en móvil */
+    }
+    .main-nav ul.active {
+        display: flex; /* Mostrar cuando el menú esté activo */
+    }
+    .nav-item {
+        width: 100%;
+        text-align: left;
+    }
+    .nav-item button {
+        width: 100%;
+    }
+    .mobile-menu-toggle {
+        display: block; /* Mostrar botón de menú móvil */
+        position: absolute;
+        right: 20px;
+        top: 15px;
+    }
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    .dashboard-section {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        position: static; /* No sticky en móvil */
+        top: auto;
+    }
+    .dashboard-content {
+        padding: 20px;
+    }
+    .dashboard-content h2 {
+        font-size: 1.8em;
+    }
+    .dashboard-content h3 {
+        font-size: 1.4em;
+    }
+    .mission-vision {
+        padding: 20px;
+    }
+    .sena-convenio-banner {
+        padding: 20px;
+    }
+    .landing-content h1 {
+        font-size: 2em;
+    }
+    .landing-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .contact-info {
+        padding: 20px;
+    }
+
+    .message-app {
+        flex-direction: column;
+        min-height: auto;
+    }
+    .message-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .chat-messages {
+        height: 300px; /* Altura fija para el chat en móvil */
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.5em;
+    }
+    .logo img {
+        height: 30px;
+    }
+    .landing-content h1 {
+        font-size: 1.6em;
+    }
+    .mission-vision {
+        font-size: 0.9em;
+    }
+    .sena-convenio-banner h3 {
+        font-size: 1.5em;
+    }
+    .sena-convenio-banner p {
+        font-size: 0.9em;
+    }
+    .toast {
+        min-width: unset;
+        width: 90%;
+        right: 5%;
+        left: 5%;
+    }
+    .data-table th, .data-table td {
+        padding: 10px;
+        font-size: 0.85em;
+    }
+    .data-table .action-buttons .btn {
+        padding: 4px 8px;
+        font-size: 0.75em;
+    }
+    .grade-summary {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .grade-summary .highlight {
+        font-size: 1.5em;
+    }
+    .task-list {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INMODOSA - Instituto Moderno Domingo Savio (Demo)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-content">
+            <div class="logo">
+                <img src="assets/inmodosa-logo.png" alt="Logo INMODOSA">
+                <span>INMODOSA</span>
+            </div>
+            <nav class="main-nav">
+                <button id="mobile-menu-toggle" class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+                <ul id="nav-menu">
+                    <li class="nav-item"><a href="#landing" data-nav-target="landing">Inicio</a></li>
+                    <li class="nav-item"><a href="#dashboard" data-nav-target="dashboard" class="hidden logged-in-only">Panel</a></li>
+                    <li class="nav-item auth-buttons">
+                        <button id="login-btn" class="btn btn-secondary logged-out-only">Iniciar Sesión</button>
+                        <button id="register-btn" class="btn btn-primary logged-out-only">Registrarse</button>
+                    </li>
+                    <li class="nav-item user-display hidden logged-in-only">
+                        <img id="user-avatar-nav" src="assets/default-avatar.png" alt="Avatar" class="user-avatar-small">
+                        <span id="user-name-nav"></span>
+                        <button id="logout-btn" class="btn btn-danger">Cerrar Sesión</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-main container">
+        <!-- Notificaciones Toast -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- Sección de Landing Page -->
+        <section id="landing" class="page-section landing-section">
+            <div class="landing-content">
+                <h1>Bienvenido al Instituto Moderno Domingo Savio</h1>
+                <p class="mission-vision">
+                    <i class="fas fa-lightbulb"></i> **Misión:** Formar líderes innovadores con valores éticos, capaces de transformar su entorno a través del conocimiento.<br>
+                    <i class="fas fa-eye"></i> **Visión:** Ser una institución educativa referente en Colombia, reconocida por su excelencia académica y su impacto social.
+                </p>
+                <div class="sena-convenio-banner">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Sena_Colombia_logo.svg/1200px-Sena_Colombia_logo.svg.png" alt="Logo SENA" class="sena-logo">
+                    <h3>¡Convenio exclusivo con el SENA!</h3>
+                    <p>Accede a programas técnicos y tecnológicos de alta calidad con doble titulación. Nuestros estudiantes tienen la oportunidad de formarse con los mejores.</p>
+                    <button class="btn btn-sena">Ver Programas SENA</button>
+                </div>
+                <div class="landing-actions logged-out-only">
+                    <button id="landing-login-btn" class="btn btn-secondary">Iniciar Sesión</button>
+                    <button id="landing-register-btn" class="btn btn-primary">Registrarse</button>
+                </div>
+                <div class="contact-info">
+                    <h3>Contáctanos</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Calle 123 #45-67, Orihueca, Magdalena</p>
+                    <p><i class="fas fa-phone"></i> +57 300 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@inmodosa.edu</p>
+                    <div class="google-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15764.12051670984!2d-74.37341855!3d10.45789645!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e57978d3b0c20c3%3A0x6b87d8a6b12a233b!2sOrihueca%2C%20Magdalena!5e0!3m2!1ses!2sco!4v1678912345678!5m2!1ses!2sco" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modales de Autenticación -->
+        <div id="auth-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h2 id="auth-modal-title"></h2>
+                <form id="auth-form">
+                    <div class="form-group">
+                        <label for="auth-username">Usuario</label>
+                        <input type="text" id="auth-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-password">Contraseña</label>
+                        <input type="password" id="auth-password" required>
+                    </div>
+                    <div id="auth-role-group" class="form-group hidden">
+                        <label for="auth-role">Rol</label>
+                        <select id="auth-role">
+                            <option value="student">Alumno</option>
+                            <option value="teacher">Docente</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="auth-submit-btn"></button>
+                </form>
+                <div class="auth-message" id="auth-message"></div>
+                <!-- Comentario para futura integración con Firebase Auth -->
+                <!-- En un entorno real con Firebase Auth, aquí se integrarían métodos como `createUserWithEmailAndPassword` o `signInWithEmailAndPassword`.
+                     La verificación de correo (`sendEmailVerification`) y el restablecimiento de contraseña (`sendPasswordResetEmail`) también serían gestionados por Firebase.
+                     Las credenciales no se almacenarían en localStorage. -->
+            </div>
+        </div>
+
+        <!-- Sección del Dashboard (Contenido dinámico por rol) -->
+        <section id="dashboard" class="page-section dashboard-section hidden logged-in-only">
+            <aside class="sidebar">
+                <nav>
+                    <ul>
+                        <li><a href="#" data-dashboard-page="profile"><i class="fas fa-user-circle"></i> Mi Perfil</a></li>
+                        <li class="role-student"><a href="#" data-dashboard-page="student-grades"><i class="fas fa-chart-bar"></i> Mis Calificaciones</a></li>
+                        <li class="role-student"><a href="#" data-dashboard-page="student-tasks"><i class="fas fa-tasks"></i> Mis Tareas</a></li>
+                        <li class="role-student"><a href="#" data-dashboard-page="student-calendar"><i class="fas fa-calendar-alt"></i> Calendario Académico</a></li>
+                        <li class="role-student"><a href="#" data-dashboard-page="student-uploads"><i class="fas fa-upload"></i> Subir Archivos</a></li>
+
+                        <li class="role-teacher"><a href="#" data-dashboard-page="teacher-courses"><i class="fas fa-book"></i> Mis Cursos</a></li>
+                        <li class="role-teacher"><a href="#" data-dashboard-page="teacher-tasks-management"><i class="fas fa-clipboard-list"></i> Gestión de Tareas</a></li>
+                        <li class="role-teacher"><a href="#" data-dashboard-page="teacher-grade-submissions"><i class="fas fa-marker"></i> Calificar Entregas</a></li>
+
+                        <li class="role-admin"><a href="#" data-dashboard-page="admin-users"><i class="fas fa-users-cog"></i> Gestión de Usuarios</a></li>
+                        <li class="role-admin"><a href="#" data-dashboard-page="admin-data-export"><i class="fas fa-file-export"></i> Exportar Datos</a></li>
+                        <li class="role-admin"><a href="#" data-dashboard-page="admin-badges"><i class="fas fa-award"></i> Badges y Recompensas</a></li>
+
+                        <li><a href="#" data-dashboard-page="internal-messaging"><i class="fas fa-envelope-open-text"></i> Mensajería</a></li>
+                        <li><a href="#" data-dashboard-page="notifications"><i class="fas fa-bell"></i> Notificaciones</a></li>
+                        <li><a href="#" data-dashboard-page="ranking"><i class="fas fa-trophy"></i> Ranking</a></li>
+                        <li><button id="logout-btn-sidebar" class="btn btn-danger btn-block"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <div class="dashboard-content">
+                <h2 id="dashboard-title">Panel Principal</h2>
+
+                <!-- Páginas del Dashboard (ocultas por defecto, JS las mostrará) -->
+
+                <!-- Perfil (común a todos) -->
+                <div id="page-profile" class="dashboard-page active">
+                    <div class="profile-header">
+                        <img id="profile-avatar" src="assets/default-avatar.png" alt="Avatar" class="profile-avatar">
+                        <input type="file" id="avatar-upload" accept="image/*" class="hidden">
+                        <button id="change-avatar-btn" class="btn btn-secondary btn-small"><i class="fas fa-camera"></i> Cambiar Foto</button>
+                        <h3 id="profile-name"></h3>
+                        <p>Rol: <span id="profile-role"></span></p>
+                        <p class="role-student">Grado: <span id="profile-grade"></span></p>
+                        <p class="role-student">Promedio: <span id="profile-average">N/A</span></p>
+                        <p class="role-student">Tareas Completadas: <span id="profile-tasks-completed">0</span></p>
+                    </div>
+                    <div class="profile-activity">
+                        <h4>Historial de Actividad</h4>
+                        <ul id="activity-log">
+                            <li><i class="fas fa-history"></i> Iniciaste sesión por primera vez.</li>
+                        </ul>
+                    </div>
+                    <!-- Comentario para futura integración con Firebase Storage -->
+                    <!-- Para subir fotos de perfil y otros archivos de forma real, se usaría `firebase.storage().ref().child().put()` y se guardaría la URL de descarga en Firestore. -->
+                </div>
+
+                <!-- Alumno: Calificaciones -->
+                <div id="page-student-grades" class="dashboard-page hidden role-student">
+                    <h3>Mis Calificaciones</h3>
+                    <div class="grade-summary">
+                        <p>Promedio General: <span id="student-avg-grade" class="highlight">N/A</span></p>
+                        <p>Materias Aprobadas: <span id="student-approved-courses" class="highlight">0</span></p>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Materia</th>
+                                <th>Calificación</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-grades-list">
+                            <!-- Datos de calificaciones aquí -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Alumno: Tareas -->
+                <div id="page-student-tasks" class="dashboard-page hidden role-student">
+                    <h3>Mis Tareas</h3>
+                    <div class="task-filter">
+                        <label for="task-status-filter">Filtrar por estado:</label>
+                        <select id="task-status-filter">
+                            <option value="all">Todas</option>
+                            <option value="pending">Pendientes</option>
+                            <option value="completed">Entregadas</option>
+                        </select>
+                    </div>
+                    <div id="student-tasks-list" class="task-list">
+                        <!-- Tareas del alumno aquí -->
+                    </div>
+                    <!-- Comentario para futura integración con Firebase Storage -->
+                    <!-- Las entregas reales de archivos se subirían a Firebase Storage y la URL se guardaría en Firestore junto con el ID de la tarea y el UID del estudiante. -->
+                </div>
+
+                <!-- Alumno: Calendario -->
+                <div id="page-student-calendar" class="dashboard-page hidden role-student">
+                    <h3>Calendario Académico</h3>
+                    <div id="calendar-view" class="calendar-view">
+                        <!-- Aquí se renderizará el calendario -->
+                    </div>
+                    <div class="calendar-events-list">
+                        <h4>Próximos Eventos:</h4>
+                        <ul id="upcoming-events">
+                            <!-- Eventos listados aquí -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Alumno: Subir Archivos (Simulado) -->
+                <div id="page-student-uploads" class="dashboard-page hidden role-student">
+                    <h3>Subir Archivos</h3>
+                    <div class="file-upload-section">
+                        <p>Aquí puedes subir documentos o tareas.</p>
+                        <input type="file" id="simulated-file-input">
+                        <button id="simulated-upload-btn" class="btn btn-primary"><i class="fas fa-upload"></i> Simular Subida</button>
+                        <div id="upload-status" class="upload-status"></div>
+                    </div>
+                    <!-- Comentario para futura integración con Firebase Storage -->
+                    <!-- Las subidas reales de archivos se gestionarían con `firebase.storage()` y los metadatos se guardarían en Firestore. -->
+                </div>
+
+                <!-- Docente: Mis Cursos -->
+                <div id="page-teacher-courses" class="dashboard-page hidden role-teacher">
+                    <h3>Mis Cursos</h3>
+                    <div id="teacher-courses-list" class="course-list">
+                        <!-- Cursos del docente aquí -->
+                    </div>
+                </div>
+
+                <!-- Docente: Gestión de Tareas -->
+                <div id="page-teacher-tasks-management" class="dashboard-page hidden role-teacher">
+                    <h3>Gestión de Tareas y Quizzes</h3>
+                    <button id="add-task-quiz-btn" class="btn btn-primary mb-4"><i class="fas fa-plus-circle"></i> Nueva Tarea/Quiz</button>
+                    <div id="task-quiz-form-container" class="card hidden">
+                        <h4>Crear/Editar Tarea/Quiz</h4>
+                        <form id="task-quiz-form">
+                            <input type="hidden" id="task-quiz-id">
+                            <div class="form-group">
+                                <label for="task-quiz-title">Título</label>
+                                <input type="text" id="task-quiz-title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="task-quiz-description">Descripción</label>
+                                <textarea id="task-quiz-description" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="task-quiz-course">Curso</label>
+                                <select id="task-quiz-course" required>
+                                    <option value="">Selecciona un curso</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="task-quiz-due-date">Fecha de Vencimiento</label>
+                                <input type="datetime-local" id="task-quiz-due-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="task-quiz-type">Tipo</label>
+                                <select id="task-quiz-type">
+                                    <option value="tarea">Tarea</option>
+                                    <option value="quiz">Quiz</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="save-task-quiz-btn">Guardar Tarea/Quiz</button>
+                            <button type="button" class="btn btn-secondary" id="cancel-task-quiz-btn">Cancelar</button>
+                        </form>
+                    </div>
+                    <div id="teacher-tasks-list" class="task-list mt-4">
+                        <!-- Tareas del docente aquí -->
+                    </div>
+                </div>
+
+                <!-- Docente: Calificar Entregas -->
+                <div id="page-teacher-grade-submissions" class="dashboard-page hidden role-teacher">
+                    <h3>Calificar Entregas</h3>
+                    <div id="submissions-to-grade-list" class="submissions-list">
+                        <!-- Entregas de alumnos aquí -->
+                    </div>
+                </div>
+
+                <!-- Admin: Gestión de Usuarios -->
+                <div id="page-admin-users" class="dashboard-page hidden role-admin">
+                    <h3>Gestión de Usuarios</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Rol</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-list">
+                            <!-- Lista de usuarios aquí -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Admin: Exportar Datos -->
+                <div id="page-admin-data-export" class="dashboard-page hidden role-admin">
+                    <h3>Exportar Datos de la Demo</h3>
+                    <p>Puedes exportar todos los datos simulados guardados en tu navegador (localStorage) a un archivo JSON.</p>
+                    <button id="export-data-btn" class="btn btn-primary"><i class="fas fa-file-download"></i> Exportar Datos JSON</button>
+                    <div class="export-status" id="export-status"></div>
+                </div>
+
+                <!-- Admin: Badges y Recompensas -->
+                <div id="page-admin-badges" class="dashboard-page hidden role-admin">
+                    <h3>Badges y Recompensas (Simulado)</h3>
+                    <p>Gestiona los badges que los alumnos pueden obtener por logros. (Funcionalidad demo)</p>
+                    <div class="badges-list">
+                        <div class="badge-item card">
+                            <i class="fas fa-star text-yellow-500 text-3xl"></i>
+                            <h4>Estudiante del Mes</h4>
+                            <p>Otorga este badge por rendimiento excepcional.</p>
+                            <button class="btn btn-primary btn-small">Asignar</button>
+                        </div>
+                         <div class="badge-item card">
+                            <i class="fas fa-medal text-gray-400 text-3xl"></i>
+                            <h4>Master de Tareas</h4>
+                            <p>Badge para quienes entregan a tiempo consistentemente.</p>
+                            <button class="btn btn-primary btn-small">Asignar</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Mensajería Interna -->
+                <div id="page-internal-messaging" class="dashboard-page hidden">
+                    <h3>Mensajería Interna</h3>
+                    <div class="message-app">
+                        <div class="message-sidebar">
+                            <h4>Conversaciones</h4>
+                            <ul id="conversation-list">
+                                <!-- Lista de conversaciones aquí -->
+                            </ul>
+                        </div>
+                        <div class="message-content">
+                            <h4 id="current-chat-title">Selecciona una conversación</h4>
+                            <div id="chat-messages" class="chat-messages">
+                                <!-- Mensajes del chat actual aquí -->
+                            </div>
+                            <form id="chat-form" class="chat-input-form hidden">
+                                <input type="text" id="chat-input" placeholder="Escribe un mensaje..." required>
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Enviar</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notificaciones -->
+                <div id="page-notifications" class="dashboard-page hidden">
+                    <h3>Mis Notificaciones</h3>
+                    <ul id="notifications-list" class="notifications-list">
+                        <!-- Lista de notificaciones aquí -->
+                    </ul>
+                    <button id="clear-notifications-btn" class="btn btn-secondary mt-4"><i class="fas fa-trash-alt"></i> Limpiar Notificaciones</button>
+                </div>
+
+                <!-- Ranking / Tablero -->
+                <div id="page-ranking" class="dashboard-page hidden">
+                    <h3>Ranking de Alumnos</h3>
+                    <table class="data-table ranking-table">
+                        <thead>
+                            <tr>
+                                <th>Pos.</th>
+                                <th>Alumno</th>
+                                <th>Promedio</th>
+                                <th>Tareas Completadas</th>
+                                <th>Badges</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ranking-list">
+                            <!-- Ranking de alumnos aquí -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <p>&copy; 2024 INMODOSA - Instituto Moderno Domingo Savio. Todos los derechos reservados.</p>
+            <p>Demo desarrollada para fines educativos.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<script>document.addEventListener('DOMContentLoaded', () => {
+    // --- Referencias a elementos del DOM ---
+    const authModal = document.getElementById('auth-modal');
+    const authModalTitle = document.getElementById('auth-modal-title');
+    const authForm = document.getElementById('auth-form');
+    const authUsernameInput = document.getElementById('auth-username');
+    const authPasswordInput = document.getElementById('auth-password');
+    const authRoleGroup = document.getElementById('auth-role-group');
+    const authRoleSelect = document.getElementById('auth-role');
+    const authSubmitBtn = document.getElementById('auth-submit-btn');
+    const authMessage = document.getElementById('auth-message');
+    const closeModalButtons = document.querySelectorAll('.close-button');
+
+    const loginBtn = document.getElementById('login-btn');
+    const registerBtn = document.getElementById('register-btn');
+    const landingLoginBtn = document.getElementById('landing-login-btn');
+    const landingRegisterBtn = document.getElementById('landing-register-btn');
+    const logoutBtn = document.getElementById('logout-btn');
+    const logoutBtnSidebar = document.getElementById('logout-btn-sidebar');
+
+    const landingSection = document.getElementById('landing');
+    const dashboardSection = document.getElementById('dashboard');
+    const navMenu = document.getElementById('nav-menu');
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+
+    const userNameNav = document.getElementById('user-name-nav');
+    const userAvatarNav = document.getElementById('user-avatar-nav');
+    const dashboardTitle = document.getElementById('dashboard-title');
+    const sidebarNavLinks = document.querySelectorAll('.sidebar nav ul li a');
+
+    // Elementos del perfil
+    const profileAvatar = document.getElementById('profile-avatar');
+    const changeAvatarBtn = document.getElementById('change-avatar-btn');
+    const avatarUploadInput = document.getElementById('avatar-upload');
+    const profileName = document.getElementById('profile-name');
+    const profileRole = document.getElementById('profile-role');
+    const profileGrade = document.getElementById('profile-grade');
+    const profileAverage = document.getElementById('profile-average');
+    const profileTasksCompleted = document.getElementById('profile-tasks-completed');
+    const activityLog = document.getElementById('activity-log');
+
+    // Elementos de Tareas de Alumno
+    const studentTasksList = document.getElementById('student-tasks-list');
+    const taskStatusFilter = document.getElementById('task-status-filter');
+
+    // Elementos de Calificaciones de Alumno
+    const studentGradesList = document.getElementById('student-grades-list');
+    const studentAvgGrade = document.getElementById('student-avg-grade');
+    const studentApprovedCourses = document.getElementById('student-approved-courses');
+
+    // Elementos de Calendario
+    const calendarView = document.getElementById('calendar-view');
+    const upcomingEventsList = document.getElementById('upcoming-events');
+
+    // Elementos de Subida de Archivos (Simulado)
+    const simulatedFileInput = document.getElementById('simulated-file-input');
+    const simulatedUploadBtn = document.getElementById('simulated-upload-btn');
+    const uploadStatus = document.getElementById('upload-status');
+
+    // Elementos de Docente: Mis Cursos
+    const teacherCoursesList = document.getElementById('teacher-courses-list');
+
+    // Elementos de Docente: Gestión de Tareas
+    const addTaskQuizBtn = document.getElementById('add-task-quiz-btn');
+    const taskQuizFormContainer = document.getElementById('task-quiz-form-container');
+    const taskQuizForm = document.getElementById('task-quiz-form');
+    const taskQuizIdInput = document.getElementById('task-quiz-id');
+    const taskQuizTitleInput = document.getElementById('task-quiz-title');
+    const taskQuizDescriptionInput = document.getElementById('task-quiz-description');
+    const taskQuizCourseSelect = document.getElementById('task-quiz-course');
+    const taskQuizDueDateInput = document.getElementById('task-quiz-due-date');
+    const taskQuizTypeSelect = document.getElementById('task-quiz-type');
+    const saveTaskQuizBtn = document.getElementById('save-task-quiz-btn');
+    const cancelTaskQuizBtn = document.getElementById('cancel-task-quiz-btn');
+    const teacherTasksList = document.getElementById('teacher-tasks-list');
+
+    // Elementos de Docente: Calificar Entregas
+    const submissionsToGradeList = document.getElementById('submissions-to-grade-list');
+
+    // Elementos de Admin: Gestión de Usuarios
+    const adminUsersList = document.getElementById('admin-users-list');
+
+    // Elementos de Admin: Exportar Datos
+    const exportDataBtn = document.getElementById('export-data-btn');
+    const exportStatus = document.getElementById('export-status');
+
+    // Elementos de Mensajería Interna
+    const conversationList = document.getElementById('conversation-list');
+    const currentChatTitle = document.getElementById('current-chat-title');
+    const chatMessagesContainer = document.getElementById('chat-messages');
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+
+    // Elementos de Notificaciones
+    const toastContainer = document.getElementById('toast-container');
+    const notificationsList = document.getElementById('notifications-list');
+    const clearNotificationsBtn = document.getElementById('clear-notifications-btn');
+
+    // Elementos de Ranking
+    const rankingList = document.getElementById('ranking-list');
+
+
+    // --- Variables Globales ---
+    let currentUser = null;
+    let users = {}; // Almacena todos los usuarios registrados
+    let tasks = {}; // Almacena todas las tareas/quizzes creadas
+    let userTasks = {}; // Almacena las entregas de tareas de los alumnos
+    let grades = {}; // Almacena las calificaciones de los alumnos
+    let messages = {}; // Almacena los mensajes internos
+    let notifications = []; // Almacena las notificaciones
+    let courses = {}; // Almacena los cursos
+    let currentChatId = null; // ID del chat activo
+
+    // --- Datos de Ejemplo para poblar la UI al inicio ---
+    const exampleUsers = {
+        'alumno1': {
+            uid: 'student123', username: 'alumno1', password: 'password', role: 'student',
+            name: 'Ana García', grade: '10A', photoURL: 'assets/avatar-alumno1.png',
+            average: 8.5, tasksCompleted: 2, createdAt: new Date('2023-09-15T10:00:00').toISOString(),
+            activity: [
+                { date: '2023-11-20T14:30:00', type: 'Entrega de Tarea', description: 'Historia de Colombia' },
+                { date: '2023-11-25T09:00:00', type: 'Calificación Recibida', description: 'Matemáticas (8.5)' }
+            ],
+            badges: ['Estudiante del Mes']
+        },
+        'docente1': {
+            uid: 'teacher456', username: 'docente1', password: 'password', role: 'teacher',
+            name: 'Carlos Pérez', photoURL: 'assets/avatar-docente1.png',
+            coursesTaught: ['Matemáticas 10A', 'Física 11B'], createdAt: new Date('2023-09-01T08:00:00').toISOString(),
+            activity: [
+                { date: '2023-11-22T11:00:00', type: 'Tarea Creada', description: 'Historia del Arte' }
+            ]
+        },
+        'admin1': {
+            uid: 'admin789', username: 'admin1', password: 'password', role: 'admin',
+            name: 'Laura Restrepo', photoURL: 'assets/avatar-admin1.png',
+            createdAt: new Date('2023-08-01T09:00:00').toISOString(),
+            activity: [
+                { date: '2023-11-10T16:00:00', type: 'Usuario Creado', description: 'Nuevo Docente' }
+            ]
+        },
+        'alumno2': {
+            uid: 'student124', username: 'alumno2', password: 'password', role: 'student',
+            name: 'Pedro López', grade: '10B', photoURL: 'assets/avatar-alumno2.png',
+            average: 7.2, tasksCompleted: 1, createdAt: new Date('2023-09-20T11:00:00').toISOString(),
+            activity: [
+                { date: '2023-11-18T10:00:00', type: 'Inicio de Sesión' }
+            ],
+            badges: []
+        },
+        'docente2': {
+            uid: 'teacher457', username: 'docente2', password: 'password', role: 'teacher',
+            name: 'Marta Solano', photoURL: 'assets/avatar-docente2.png',
+            coursesTaught: ['Español 10B', 'Literatura 11A'], createdAt: new Date('2023-09-05T09:30:00').toISOString(),
+            activity: [
+                { date: '2023-11-28T10:00:00', type: 'Calificación Asignada', description: 'Ensayo (Pedro López)' }
+            ]
+        }
+    };
+
+    const exampleTasks = {
+        'task-001': {
+            id: 'task-001', title: 'Ensayo: Revolución Industrial', description: 'Investigar y escribir un ensayo sobre las causas y consecuencias de la Revolución Industrial.', course: 'Historia de Colombia 10A', courseId: 'historia-10a', teacherUid: 'teacher456', dueDate: new Date('2023-12-10T23:59:00').toISOString(), type: 'tarea', status: 'pending'
+        },
+        'task-002': {
+            id: 'task-002', title: 'Quiz: Ecuaciones de Segundo Grado', description: 'Cuestionario de 10 preguntas sobre la resolución de ecuaciones cuadráticas.', course: 'Matemáticas 10A', courseId: 'matematicas-10a', teacherUid: 'teacher456', dueDate: new Date('2023-12-05T18:00:00').toISOString(), type: 'quiz', status: 'pending'
+        },
+        'task-003': {
+            id: 'task-003', title: 'Análisis Literario: Cien años de soledad', description: 'Leer el capítulo 1 y realizar un análisis de personajes.', course: 'Literatura 10B', courseId: 'literatura-10b', teacherUid: 'teacher457', dueDate: new Date('2023-12-15T23:59:00').toISOString(), type: 'tarea', status: 'pending'
+        },
+        'task-004': {
+            id: 'task-004', title: 'Exposición: Cultura Precolombina', description: 'Preparar una presentación sobre una cultura precolombina de Colombia.', course: 'Historia de Colombia 10A', courseId: 'historia-10a', teacherUid: 'teacher456', dueDate: new Date('2023-12-20T23:59:00').toISOString(), type: 'tarea', status: 'pending'
+        }
+    };
+
+    const exampleUserTasks = {
+        'student123': {
+            'task-001': { status: 'pending', submissionUrl: null, grade: null, feedback: null, submittedAt: null },
+            'task-002': { status: 'completed', submissionUrl: 'url-quiz-alumno1.pdf', grade: 8.5, feedback: 'Buen trabajo en el quiz.', submittedAt: new Date('2023-12-04T17:00:00').toISOString() }
+        },
+        'student124': {
+            'task-001': { status: 'completed', submissionUrl: 'url-ensayo-alumno2.pdf', grade: 7.0, feedback: 'Necesita mejorar la estructura.', submittedAt: new Date('2023-12-09T22:00:00').toISOString() },
+            'task-002': { status: 'pending', submissionUrl: null, grade: null, feedback: null, submittedAt: null }
+        }
+    };
+
+    const exampleGrades = {
+        'student123': [
+            { id: 'grade-001', course: 'Matemáticas 10A', courseId: 'matematicas-10a', grade: 8.5, date: new Date('2023-11-25T09:00:00').toISOString(), taskId: 'task-002' },
+            { id: 'grade-002', course: 'Español 10A', courseId: 'espanol-10a', grade: 9.0, date: new Date('2023-11-10T10:00:00').toISOString(), taskId: null }
+        ],
+        'student124': [
+            { id: 'grade-003', course: 'Historia de Colombia 10A', courseId: 'historia-10a', grade: 7.0, date: new Date('2023-12-12T14:00:00').toISOString(), taskId: 'task-001' }
+        ]
+    };
+
+    const exampleCourses = {
+        'historia-10a': { id: 'historia-10a', name: 'Historia de Colombia 10A', teacherUid: 'teacher456', teacherName: 'Carlos Pérez', students: ['student123', 'student124'] },
+        'matematicas-10a': { id: 'matematicas-10a', name: 'Matemáticas 10A', teacherUid: 'teacher456', teacherName: 'Carlos Pérez', students: ['student123'] },
+        'literatura-10b': { id: 'literatura-10b', name: 'Literatura 10B', teacherUid: 'teacher457', teacherName: 'Marta Solano', students: ['student124'] },
+        'espanol-10a': { id: 'espanol-10a', name: 'Español 10A', teacherUid: 'teacher457', teacherName: 'Marta Solano', students: ['student123'] }
+    };
+
+    const exampleMessages = {
+        'chat-student123-teacher456': {
+            participants: ['student123', 'teacher456'],
+            messages: [
+                { sender: 'student123', text: 'Profesor, ¿podría explicar nuevamente el tema de la Revolución Industrial?', timestamp: new Date('2023-11-28T10:00:00').toISOString() },
+                { sender: 'teacher456', text: 'Claro, Ana. Mañana en clase haremos un repaso. ¿Tienes alguna pregunta específica?', timestamp: new Date('2023-11-28T10:05:00').toISOString() }
+            ]
+        },
+        'chat-student124-teacher457': {
+            participants: ['student124', 'teacher457'],
+            messages: [
+                { sender: 'student124', text: 'Profesora, sobre el ensayo de Cien años de soledad, ¿cuál es el plazo final?', timestamp: new Date('2023-12-01T15:00:00').toISOString() },
+                { sender: 'teacher457', text: 'Pedro, el plazo es el 15 de diciembre. ¡No olvides las pautas de la rúbrica!', timestamp: new Date('2023-12-01T15:10:00').toISOString() }
+            ]
+        }
+    };
+
+    // --- Funciones de Utilidad ---
+
+    // Cargar datos de localStorage o usar datos de ejemplo si no existen
+    const loadInitialData = () => {
+        users = JSON.parse(localStorage.getItem('inmodosa_users')) || exampleUsers;
+        tasks = JSON.parse(localStorage.getItem('inmodosa_tasks')) || exampleTasks;
+        userTasks = JSON.parse(localStorage.getItem('inmodosa_user_tasks')) || exampleUserTasks;
+        grades = JSON.parse(localStorage.getItem('inmodosa_grades')) || exampleGrades;
+        messages = JSON.parse(localStorage.getItem('inmodosa_messages')) || exampleMessages;
+        notifications = JSON.parse(localStorage.getItem('inmodosa_notifications')) || [];
+        courses = JSON.parse(localStorage.getItem('inmodosa_courses')) || exampleCourses;
+
+        // Si es la primera vez, guardar los datos de ejemplo
+        if (!localStorage.getItem('inmodosa_users')) {
+            localStorage.setItem('inmodosa_users', JSON.stringify(users));
+            localStorage.setItem('inmodosa_tasks', JSON.stringify(tasks));
+            localStorage.setItem('inmodosa_user_tasks', JSON.stringify(userTasks));
+            localStorage.setItem('inmodosa_grades', JSON.stringify(grades));
+            localStorage.setItem('inmodosa_messages', JSON.stringify(messages));
+            localStorage.setItem('inmodosa_notifications', JSON.stringify(notifications));
+            localStorage.setItem('inmodosa_courses', JSON.stringify(courses));
+        }
+    };
+
+    const saveUsers = () => localStorage.setItem('inmodosa_users', JSON.stringify(users));
+    const saveTasks = () => localStorage.setItem('inmodosa_tasks', JSON.stringify(tasks));
+    const saveUserTasks = () => localStorage.setItem('inmodosa_user_tasks', JSON.stringify(userTasks));
+    const saveGrades = () => localStorage.setItem('inmodosa_grades', JSON.stringify(grades));
+    const saveMessages = () => localStorage.setItem('inmodosa_messages', JSON.stringify(messages));
+    const saveNotifications = () => localStorage.setItem('inmodosa_notifications', JSON.stringify(notifications));
+    const saveCourses = () => localStorage.setItem('inmodosa_courses', JSON.stringify(courses));
+
+    const showMessage = (element, msg, isSuccess = true) => {
+        element.textContent = msg;
+        element.className = isSuccess ? 'auth-message success' : 'auth-message error';
+    };
+
+    const generateUniqueId = () => Date.now().toString(36) + Math.random().toString(36).substr(2);
+
+    const formatDateTime = (isoString) => {
+        if (!isoString) return 'N/A';
+        const date = new Date(isoString);
+        return date.toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' });
+    };
+
+    const formatDate = (isoString) => {
+        if (!isoString) return 'N/A';
+        const date = new Date(isoString);
+        return date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
+    };
+
+    // Función para mostrar toasts de notificación
+    const showToast = (message, type = 'info', duration = 5000) => {
+        const toast = document.createElement('div');
+        toast.classList.add('toast', type);
+        let icon = '';
+        if (type === 'success') icon = '<i class="fas fa-check-circle"></i>';
+        else if (type === 'error') icon = '<i class="fas fa-times-circle"></i>';
+        else if (type === 'warning') icon = '<i class="fas fa-exclamation-triangle"></i>';
+        else icon = '<i class="fas fa-info-circle"></i>';
+
+        toast.innerHTML = `${icon}<div class="toast-content"><strong>Notificación</strong><span>${message}</span></div>`;
+        toastContainer.appendChild(toast);
+
+        // Desaparecer después de `duration` segundos
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateX(100%)';
+            toast.addEventListener('transitionend', () => toast.remove());
+        }, duration);
+    };
+
+    // Agregar notificación al historial y mostrar toast
+    const addNotification = (message, type = 'info') => {
+        const newNotification = {
+            id: generateUniqueId(),
+            userId: currentUser ? currentUser.uid : 'global',
+            message,
+            type,
+            timestamp: new Date().toISOString(),
+            read: false
+        };
+        notifications.unshift(newNotification); // Añadir al principio para que las nuevas salgan primero
+        saveNotifications();
+        showToast(message, type);
+        renderNotifications();
+        updateNotificationBell();
+    };
+
+    // Actualizar el estado de los elementos de autenticación en la UI
+    const updateAuthUI = () => {
+        const loggedInElements = document.querySelectorAll('.logged-in-only');
+        const loggedOutElements = document.querySelectorAll('.logged-out-only');
+        const navDashboardLink = document.querySelector('[data-nav-target="dashboard"]');
+
+        if (currentUser) {
+            loggedInElements.forEach(el => el.classList.remove('hidden'));
+            loggedOutElements.forEach(el => el.classList.add('hidden'));
+
+            userNameNav.textContent = currentUser.name || currentUser.username;
+            userAvatarNav.src = currentUser.photoURL || 'assets/default-avatar.png';
+
+            landingSection.classList.add('hidden'); // Ocultar landing al iniciar sesión
+            dashboardSection.classList.remove('hidden'); // Mostrar dashboard
+            navDashboardLink.classList.add('active'); // Activar enlace del dashboard
+
+            // Mostrar el dashboard por defecto después del login
+            navigateToDashboardPage('profile');
+        } else {
+            loggedInElements.forEach(el => el.classList.add('hidden'));
+            loggedOutElements.forEach(el => el.classList.remove('hidden'));
+
+            landingSection.classList.remove('hidden'); // Mostrar landing al cerrar sesión
+            dashboardSection.classList.add('hidden'); // Ocultar dashboard
+            navDashboardLink.classList.remove('active'); // Desactivar enlace del dashboard
+            navMenu.classList.remove('active'); // Cerrar menú móvil si está abierto
+        }
+        updateDashboardSidebar();
+        updateNotificationBell();
+    };
+
+    // Actualiza la visibilidad de elementos en el sidebar según el rol
+    const updateDashboardSidebar = () => {
+        const sidebarRoleElements = document.querySelectorAll('.sidebar li[class*="role-"]');
+        sidebarRoleElements.forEach(el => el.classList.add('hidden')); // Oculta todo por defecto
+
+        if (currentUser) {
+            document.querySelectorAll(`.sidebar li.role-${currentUser.role}`).forEach(el => {
+                el.classList.remove('hidden');
+            });
+        }
+    };
+
+    // --- Lógica de Autenticación (Simulada) ---
+
+    // Abrir modal de autenticación
+    const openAuthModal = (mode) => {
+        authModal.style.display = 'flex';
+        authForm.dataset.mode = mode;
+        authMessage.textContent = ''; // Limpiar mensajes
+        authUsernameInput.value = '';
+        authPasswordInput.value = '';
+
+        if (mode === 'login') {
+            authModalTitle.textContent = 'Iniciar Sesión';
+            authSubmitBtn.textContent = 'Entrar';
+            authRoleGroup.classList.add('hidden');
+        } else { // register
+            authModalTitle.textContent = 'Registrarse';
+            authSubmitBtn.textContent = 'Crear Cuenta';
+            authRoleGroup.classList.remove('hidden');
+        }
+    };
+
+    // Cerrar modal de autenticación
+    closeModalButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            authModal.style.display = 'none';
+        });
+    });
+    window.addEventListener('click', (event) => {
+        if (event.target === authModal) {
+            authModal.style.display = 'none';
+        }
+    });
+
+    // Eventos para abrir el modal
+    loginBtn.addEventListener('click', () => openAuthModal('login'));
+    registerBtn.addEventListener('click', () => openAuthModal('register'));
+    landingLoginBtn.addEventListener('click', () => openAuthModal('login'));
+    landingRegisterBtn.addEventListener('click', () => openAuthModal('register'));
+
+    // Iniciar sesión (simulado)
+    const simulateLogin = (username, password) => {
+        if (users[username] && users[username].password === password) {
+            currentUser = users[username];
+            localStorage.setItem('inmodosa_current_user', JSON.stringify(currentUser));
+            addActivity(currentUser.uid, 'Inicio de Sesión', `Bienvenido(a), ${currentUser.name || currentUser.username}`);
+            authModal.style.display = 'none';
+            updateAuthUI();
+            addNotification(`¡Bienvenido de nuevo, ${currentUser.name || currentUser.username}!`, 'success');
+            return true;
+        } else {
+            showMessage(authMessage, 'Usuario o contraseña incorrectos.', false);
+            return false;
+        }
+    };
+
+    // Registrarse (simulado)
+    const simulateRegister = (username, password, role) => {
+        if (users[username]) {
+            showMessage(authMessage, 'Ese nombre de usuario ya existe. Por favor, elige otro.', false);
+            return false;
+        }
+        if (!username || !password || !role) {
+            showMessage(authMessage, 'Todos los campos son obligatorios.', false);
+            return false;
+        }
+
+        const newUid = generateUniqueId();
+        const newUser = {
+            uid: newUid,
+            username: username,
+            password: password,
+            role: role,
+            name: username.charAt(0).toUpperCase() + username.slice(1), // Capitaliza el nombre de usuario
+            photoURL: `assets/default-avatar.png`, // Placeholder avatar
+            createdAt: new Date().toISOString(),
+            activity: [{ date: new Date().toISOString(), type: 'Registro', description: 'Cuenta creada' }],
+            badges: []
+        };
+        if (role === 'student') {
+            newUser.grade = '10A'; // Grado por defecto
+            newUser.average = null; // Se calculará con las notas
+            newUser.tasksCompleted = 0;
+            grades[newUid] = []; // Inicializa array de notas
+            userTasks[newUid] = {}; // Inicializa objeto de entregas de tareas
+        } else if (role === 'teacher') {
+            newUser.coursesTaught = []; // Se asignarán cursos
+        }
+
+        users[username] = newUser;
+        saveUsers();
+        currentUser = newUser;
+        localStorage.setItem('inmodosa_current_user', JSON.stringify(currentUser));
+        authModal.style.display = 'none';
+        updateAuthUI();
+        addNotification(`¡Registro exitoso! Bienvenido(a), ${currentUser.name || currentUser.username}.`, 'success');
+        return true;
+
+        /* Comentario para futura integración con Firebase Auth
+           En un entorno real, `createUserWithEmailAndPassword(auth, email, password)` crearía el usuario.
+           Luego, `sendEmailVerification(user)` enviaría el correo de verificación.
+           El perfil se guardaría en Firestore (`inmodosa_users`) usando `db.collection('inmodosa_users').doc(user.uid).set({...})`.
+           Los roles se gestionarían con Custom Claims de Firebase Auth o un campo en Firestore. */
+    };
+
+    // Enviar formulario de autenticación
+    authForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = authUsernameInput.value.trim();
+        const password = authPasswordInput.value.trim();
+        const role = authRoleSelect.value;
+
+        if (authForm.dataset.mode === 'login') {
+            simulateLogin(username, password);
+        } else { // register
+            simulateRegister(username, password, role);
+        }
+    });
+
+    // Cerrar sesión
+    const simulateLogout = () => {
+        addActivity(currentUser.uid, 'Cerrar Sesión', 'Sesión finalizada');
+        currentUser = null;
+        localStorage.removeItem('inmodosa_current_user');
+        updateAuthUI();
+        addNotification('Has cerrado sesión.', 'info');
+    };
+    logoutBtn.addEventListener('click', simulateLogout);
+    logoutBtnSidebar.addEventListener('click', simulateLogout);
+
+    // Manejo del menú móvil
+    mobileMenuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+
+    // --- Manejo de Páginas del Dashboard ---
+
+    const navigateToDashboardPage = (pageId) => {
+        // Ocultar todas las páginas del dashboard
+        document.querySelectorAll('.dashboard-page').forEach(page => page.classList.add('hidden'));
+
+        // Mostrar la página solicitada
+        const targetPage = document.getElementById(`page-${pageId}`);
+        if (targetPage) {
+            targetPage.classList.remove('hidden');
+            dashboardTitle.textContent = targetPage.querySelector('h3') ? targetPage.querySelector('h3').textContent : 'Panel Principal';
+
+            // Resaltar el enlace activo en la barra lateral
+            sidebarNavLinks.forEach(link => link.classList.remove('active-link'));
+            const activeLink = document.querySelector(`.sidebar nav ul li a[data-dashboard-page="${pageId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active-link');
+            }
+
+            // Renderizar contenido específico de la página
+            if (pageId === 'profile') renderProfile();
+            else if (pageId === 'student-tasks') renderStudentTasks();
+            else if (pageId === 'student-grades') renderStudentGrades();
+            else if (pageId === 'student-calendar') renderStudentCalendar();
+            else if (pageId === 'teacher-courses') renderTeacherCourses();
+            else if (pageId === 'teacher-tasks-management') renderTeacherTasksManagement();
+            else if (pageId === 'teacher-grade-submissions') renderTeacherGradeSubmissions();
+            else if (pageId === 'admin-users') renderAdminUsers();
+            else if (pageId === 'internal-messaging') renderMessagingApp();
+            else if (pageId === 'notifications') renderNotifications();
+            else if (pageId === 'ranking') renderRanking();
+
+            // Desactivar el menú móvil si está abierto
+            navMenu.classList.remove('active');
+        }
+    };
+
+    // Event listeners para los enlaces de navegación del dashboard
+    sidebarNavLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            navigateToDashboardPage(e.target.dataset.dashboardPage);
+        });
+    });
+
+    // --- Funciones de Renderizado de Contenido del Dashboard ---
+
+    const addActivity = (uid, type, description) => {
+        const user = Object.values(users).find(u => u.uid === uid);
+        if (user) {
+            if (!user.activity) user.activity = [];
+            user.activity.unshift({ date: new Date().toISOString(), type, description });
+            saveUsers();
+        }
+    };
+
+    const renderProfile = () => {
+        if (!currentUser) return;
+
+        profileAvatar.src = currentUser.photoURL || 'assets/default-avatar.png';
+        profileName.textContent = currentUser.name;
+        profileRole.textContent = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1);
+
+        // Mostrar elementos específicos del rol
+        document.querySelectorAll('.role-student, .role-teacher, .role-admin').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll(`.role-${currentUser.role}`).forEach(el => el.classList.remove('hidden'));
+
+        if (currentUser.role === 'student') {
+            profileGrade.textContent = currentUser.grade;
+            profileAverage.textContent = currentUser.average ? currentUser.average.toFixed(1) : 'N/A';
+            profileTasksCompleted.textContent = currentUser.tasksCompleted || 0;
+        }
+
+        activityLog.innerHTML = '';
+        if (currentUser.activity && currentUser.activity.length > 0) {
+            currentUser.activity.slice(0, 10).forEach(activity => { // Mostrar solo las últimas 10
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fas fa-history"></i> <span>${formatDateTime(activity.date)}: ${activity.description}</span>`;
+                activityLog.appendChild(li);
+            });
+        } else {
+            activityLog.innerHTML = '<li>No hay actividad reciente.</li>';
+        }
+
+        userAvatarNav.src = currentUser.photoURL || 'assets/default-avatar.png';
+    };
+
+    // Cambiar avatar (simulado)
+    changeAvatarBtn.addEventListener('click', () => {
+        avatarUploadInput.click();
+    });
+    avatarUploadInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                profileAvatar.src = event.target.result;
+                userAvatarNav.src = event.target.result;
+                currentUser.photoURL = event.target.result; // Guardar URL base64 (solo para demo)
+                saveUsers();
+                localStorage.setItem('inmodosa_current_user', JSON.stringify(currentUser));
+                addActivity(currentUser.uid, 'Cambio de Perfil', 'Foto de perfil actualizada');
+                addNotification('Foto de perfil actualizada.', 'success');
+            };
+            reader.readAsDataURL(file); // Lee el archivo como URL Base64
+        }
+        /* Comentario para futura integración con Firebase Storage
+           En un entorno real, el archivo se subiría a `firebase.storage().ref().child(`avatars/${currentUser.uid}`).put(file)`.
+           Luego, se obtendría la URL de descarga (`getDownloadURL`) y se guardaría en Firestore en el perfil del usuario. */
+    });
+
+
+    const renderStudentTasks = () => {
+        if (!currentUser || currentUser.role !== 'student') return;
+
+        studentTasksList.innerHTML = '';
+        const userTaskStatuses = userTasks[currentUser.uid] || {};
+        const filterStatus = taskStatusFilter.value;
+
+        let tasksForStudent = Object.values(tasks).filter(task => {
+            const course = courses[task.courseId];
+            return course && course.students.includes(currentUser.uid);
+        });
+
+        tasksForStudent.forEach(task => {
+            const submissionStatus = userTaskStatuses[task.id] ? userTaskStatuses[task.id].status : 'pending';
+            if (filterStatus !== 'all' && submissionStatus !== filterStatus) {
+                return; // Saltar si no coincide con el filtro
+            }
+
+            const taskItem = document.createElement('div');
+            taskItem.classList.add('task-item', 'card');
+            taskItem.innerHTML = `
+                <h4>${task.title}</h4>
+                <p>${task.description}</p>
+                <div class="task-meta">
+                    <span><i class="fas fa-book"></i> Curso: ${task.course}</span>
+                    <span><i class="fas fa-calendar-alt"></i> Vencimiento: ${formatDateTime(task.dueDate)}</span>
+                    <span><i class="fas fa-clipboard-check"></i> Estado: <span class="task-status status-${submissionStatus}">${submissionStatus === 'pending' ? 'Pendiente' : submissionStatus === 'completed' ? 'Entregada' : 'Calificada'}</span></span>
+                </div>
+                ${submissionStatus === 'pending' ? `<button class="btn btn-primary btn-small complete-task-btn" data-task-id="${task.id}"><i class="fas fa-upload"></i> Entregar</button>` :
+                  submissionStatus === 'completed' && !userTaskStatuses[task.id].grade ? `<button class="btn btn-secondary btn-small" disabled><i class="fas fa-check-double"></i> Entregada, esperando calificación</button>` :
+                  `<button class="btn btn-info btn-small" disabled><i class="fas fa-check"></i> Calificada (${userTaskStatuses[task.id].grade})</button>`}
+            `;
+            studentTasksList.appendChild
+//# sourceURL=userscript.js
+</script>
+</body>
+</html>
